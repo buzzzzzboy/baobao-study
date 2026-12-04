@@ -105,6 +105,14 @@ button.warn{border-color:var(--red);color:var(--red)}
 .demo{background:var(--ink);color:var(--bg);font-size:14px;padding:10px max(5vw,16px);text-align:center}
 .demo[hidden]{display:none}
 footer{font-size:13px;color:var(--soft)}
+.small{font-size:13px;color:var(--soft)}
+.how{padding-left:20px;margin:0 0 14px}
+.how li{margin:6px 0}
+.how a{color:var(--green);font-weight:700}
+#tok{width:100%;max-width:520px;display:block;font:16px "Space Grotesk",monospace;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);margin-top:4px}
+details{margin-top:18px;border-top:1px dashed var(--line);padding-top:12px}
+summary{cursor:pointer;color:var(--soft);font-size:14px;min-height:32px}
+.msg.err{color:var(--red)}
 </style>
 
 <div class="demo" id="demo" hidden>這是示範畫面。在這個網站上完第一堂課後，這裡就會換成你自己的紀錄。</div>
@@ -174,18 +182,36 @@ footer{font-size:13px;color:var(--soft)}
   </div>
 </section>
 
-<section class="band" style="padding-top:0">
+<section class="band" style="padding-top:0" id="cloud">
   <div class="in panel">
-    <h2>進度搬家</h2>
-    <p class="note">手機和電腦的紀錄是分開的。在舊的那台按「複製進度碼」，到新的那台貼上再按「匯入」。匯入會蓋掉那台原本的紀錄。</p>
+    <h2>雲端同步</h2>
+    <p class="note" id="synstat">還沒連線。連上之後，手機和電腦會自動共用同一份紀錄。</p>
+    <div id="synoff">
+      <ol class="how">
+        <li>用已經登入 GitHub 的瀏覽器打開 <a href="https://github.com/settings/tokens/new?scopes=gist&amp;description=baobao-study%20sync" target="_blank" rel="noopener">建立密鑰的頁面</a>。勾選範圍只留 <b>gist</b>，到期日選 <b>No expiration</b> 或一年，最下面按 Generate token。</li>
+        <li>把產生的那串 <span class="lat">ghp_</span> 開頭的密鑰複製，貼到下面再按「連線」。</li>
+        <li>另一台裝置也打開這頁，貼上同一把密鑰就好。</li>
+      </ol>
+      <label for="tok" class="small">密鑰</label>
+      <input id="tok" type="password" autocomplete="off" spellcheck="false" placeholder="ghp_…">
+      <div class="btns"><button id="con">連線</button></div>
+    </div>
+    <div id="synon" hidden>
+      <div class="btns"><button id="now">現在同步</button><button id="dis" class="warn">在這台中斷連線</button></div>
+    </div>
+    <div class="msg" id="synmsg"></div>
+    <p class="small">紀錄存在你 GitHub 帳號裡的一個 secret gist（不會出現在你的公開頁面，但拿到網址的人看得到內容，裡面只有作答紀錄）。密鑰只存在這台裝置的瀏覽器，只能讀寫 gist，碰不到你的 repo。</p>
+    <details><summary>沒有網路或不想用 GitHub？改用進度碼搬家</summary>
+    <p class="note">在舊的那台按「複製進度碼」，到新的那台貼上再按「匯入」。匯入會蓋掉那台原本的紀錄。</p>
     <textarea id="code" aria-label="進度碼" placeholder="把進度碼貼在這裡"></textarea>
     <div class="btns"><button id="cp">複製進度碼</button><button id="im" class="warn">匯入</button></div>
-    <div class="msg" id="msg"></div>
+    <div class="msg" id="msg"></div></details>
   </div>
 </section>
 
-<footer class="band in" style="padding-top:0">紀錄只存在這台裝置的瀏覽器，不會上傳到任何地方。</footer>
+<footer class="band in" style="padding-top:0">沒連雲端同步時，紀錄只存在這台裝置的瀏覽器。</footer>
 
+<script src="sync.js"></script>
 <script>
 {
 const KEY='baobao-course-v1';
@@ -317,6 +343,18 @@ $('dumb').innerHTML=dh||'<p class="empty">上完第一堂課的隨堂測驗後�
 const mk=Object.keys(G.mine).filter(k=>G.mine[k]);
 $('mine').innerHTML=mk.length?mk.map(k=>`<div class="mn"><small>${k} ${KC[k]?esc(KC[k]):''}</small>${esc(G.mine[k])}</div>`).join(''):'<p class="empty">還沒有。上課讀重點卡時，可以在卡片下面寫自己的口訣。</p>';
 
+
+/* cloud sync UI */
+const BS=window.BaoSync;
+function synUI(state,info){if(!BS)return;const on=BS.connected();$('synoff').hidden=on;$('synon').hidden=!on;const m=$('synmsg');m.classList.toggle('err',state==='err');
+  const at=BS.lastAt();const when=at?new Date(at).toLocaleString('zh-TW',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):'';
+  $('synstat').textContent=on?(when?`已連線，上次同步 ${when}。上課時每 20 秒和離開頁面時會自動上傳。`:'已連線。'):'還沒連線。連上之後，手機和電腦會自動共用同一份紀錄。';
+  m.textContent=state==='busy'?'同步中…':state==='err'?info:state==='ok'?({pulled:'已經從雲端拿到最新紀錄。',pushed:'已經上傳到雲端。',merged:'兩邊的紀錄合併好了。',same:'雲端和這台一樣，不用更新。'}[info]||''):''}
+if(BS){BS.on(synUI);synUI();
+  $('con').onclick=()=>{$('synmsg').textContent='確認密鑰中…';BS.connect($('tok').value).then(()=>{$('tok').value='';synUI('ok','same');location.reload()}).catch(e=>synUI('err',e.message))};
+  $('now').onclick=()=>BS.sync().then(r=>{if(r==='pulled'||r==='merged')setTimeout(()=>location.reload(),700)});
+  let armD=false;$('dis').onclick=()=>{if(!armD){armD=true;$('dis').textContent='確定？再按一次（雲端的紀錄會保留）';return}BS.disconnect();armD=false;$('dis').textContent='在這台中斷連線';synUI()}}
+else $('cloud').hidden=true;
 /* export / import */
 const enc=s=>btoa(unescape(encodeURIComponent(s))),dec=s=>decodeURIComponent(escape(atob(s.trim())));
 let armed=false;
