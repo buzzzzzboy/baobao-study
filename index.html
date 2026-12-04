@@ -1,0 +1,332 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>包包的學習旅程</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study, warm and calm, a class not a game
+   IDEA a post office: each lesson is a stop on 包包's mail route, finished lessons are stamps, study days are postmarks
+   PICTURE the winding mail route of the first month (20 stops) with 包包 standing at today's stop
+   COLOUR beige paper ground, warm brown ink, leaf green for done, four week tints, tan header band
+   TYPE Space Grotesk for numbers, Noto Sans TC for text
+   LAYOUT laptop: header with bubble left and four figures right, route full width, then two-column bands; phone: everything stacks, route turns into 4 rows of 5 */
+:root{color-scheme:light dark;--bg:light-dark(#f6efdf,#1d1812);--ink:light-dark(#2b2118,#f1e6d2);--soft:light-dark(#6e5f4c,#bfae94);--line:light-dark(#e2d3b4,#3a3024);--green:light-dark(#2e9459,#5cc98a);--mist:light-dark(#e7f1df,#233024);--card:light-dark(#fffaf0,#262017);--tan:light-dark(#ead7ad,#2e261b);--red:light-dark(#c8432f,#ff7a66);--w1:light-dark(#2e9459,#4fb97d);--w2:light-dark(#3d7ea6,#64a6cf);--w3:light-dark(#c4861a,#e0a640);--w4:light-dark(#b5523b,#e07a60)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip;margin:0}
+.lat{font-family:"Space Grotesk","Noto Sans TC",sans-serif}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1180px;margin:0 auto}
+header.band{background:var(--tan);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 28px)}
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}}
+h1{margin:0;font:700 clamp(30px,4.6vw,46px)/1.08 "Space Grotesk","Noto Sans TC";letter-spacing:-.02em}
+.sub{margin:6px 0 16px;color:var(--soft)}
+.hero{display:flex;gap:14px;align-items:flex-end}
+.hero .px{flex:none}
+.bub{background:var(--card);border-radius:14px;padding:12px 16px;position:relative;margin-bottom:10px}
+.bub::before{content:"";position:absolute;left:-8px;bottom:14px;border:8px solid transparent;border-right-color:var(--card);border-left:0}
+.cta{display:inline-flex;align-items:center;gap:8px;margin-top:16px;background:var(--green);color:#fff;text-decoration:none;font-weight:700;border-radius:10px;padding:12px 22px;min-height:48px}
+.cta:hover{filter:brightness(1.08)}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fg{background:var(--card);border-radius:12px;padding:12px 16px}
+.fg b{display:block;font:700 clamp(30px,4vw,40px)/1.05 "Space Grotesk";letter-spacing:-.02em}
+.fg span{font-size:14px;color:var(--soft)}
+.px{image-rendering:pixelated;shape-rendering:crispEdges;display:block}
+.bob{animation:bob 1.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-5px)}}
+@media(prefers-reduced-motion:reduce){.bob{animation:none}}
+h2{font-size:clamp(20px,2.6vw,24px);margin:0 0 4px;letter-spacing:-.01em}
+.note{margin:0 0 14px;color:var(--soft);font-size:15px}
+#route{position:relative;width:100%}
+#route svg{display:block;width:100%}
+#route text{font-family:"Space Grotesk","Noto Sans TC",sans-serif}
+.far{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+.far div{border-top:4px solid var(--line);padding-top:8px;font-size:14px;color:var(--soft)}
+.far div.now{border-color:var(--green);color:var(--ink)}
+.far b{display:block;font-size:16px;color:var(--ink)}
+@media(max-width:520px){.far{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,3vw,36px);align-items:start}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.4vw,24px)}
+.panel+.panel{margin-top:20px}
+.stamps{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:12px}
+.st{position:relative;padding:5px;background:radial-gradient(circle,var(--card) 3px,transparent 3.6px) -5px -5px/10px 10px,var(--c,var(--line));aspect-ratio:4/5}
+.st .f{height:100%;background:var(--c);color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:8px;border-radius:2px}
+.st .f b{font:700 26px/1 "Space Grotesk"}
+.st .f small{font-size:12px;line-height:1.3;font-weight:500}
+.st.no{--c:transparent;background:none;border:2px dashed var(--line);border-radius:4px;padding:3px}
+.st.no .f{background:none;color:var(--soft)}
+.st.half .f{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 30%,var(--card)) 0 8px,var(--card) 8px 16px);color:var(--ink)}
+.st.half{background:none;border:2px solid var(--c);border-radius:4px;padding:3px}
+.pm{position:absolute;right:-8px;top:-10px;width:52px;height:52px;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;font:700 11px/1.1 "Space Grotesk";color:var(--ink);transform:rotate(-14deg);background:color-mix(in srgb,var(--card) 55%,transparent);text-align:center;opacity:.85}
+.cal{display:grid;grid-template-rows:repeat(7,auto);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;max-width:420px}
+.cd{aspect-ratio:1;border-radius:50%;background:color-mix(in srgb,var(--line) 55%,transparent)}
+.cd.on{background:none;border:2px solid var(--green);display:grid;place-items:center;font:700 10px "Space Grotesk";color:var(--green)}
+.cd.on.lot{background:var(--green);color:var(--card)}
+.cd.td{outline:2px solid var(--ink);outline-offset:1px}
+.cd.fu{visibility:hidden}
+.dl{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);max-width:420px;margin-top:6px}
+.boxes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;align-items:end}
+.mb{text-align:center;font-size:13px;color:var(--soft)}
+.mb .slot{background:var(--tan);border-radius:10px 10px 4px 4px;display:flex;flex-direction:column-reverse;gap:2px;padding:6px;height:96px;overflow:hidden}
+.mb .slot i{display:block;height:6px;border-radius:2px;background:var(--green);flex:none}
+.mb .slot i.due{background:var(--red)}
+.mb b{display:block;font:700 20px "Space Grotesk";color:var(--ink)}
+.kl{display:grid;gap:8px}
+.kr{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:15px}
+.kr .id{font:700 13px "Space Grotesk";text-align:center;border-radius:6px;padding:3px 0;border:1.5px solid var(--line);color:var(--soft)}
+.kr.l1 .id{border-color:var(--green);color:var(--green)}
+.kr.l2 .id{background:var(--mist);border-color:var(--green);color:var(--ink)}
+.kr.l3 .id{background:var(--green);border-color:var(--green);color:var(--card)}
+.dots{display:flex;gap:3px}
+.dots i{width:10px;height:10px;border-radius:2px;background:var(--line)}
+.dots i.f{background:var(--green)}
+.kgrp{font-size:13px;color:var(--soft);margin:10px 0 2px}
+.db{display:grid;grid-template-columns:64px minmax(0,1fr) 92px;gap:10px;align-items:center;font-size:14px;margin:10px 0}
+.trk{position:relative;height:22px}
+.trk::before{content:"";position:absolute;left:0;right:0;top:10px;height:2px;background:var(--line)}
+.trk .seg{position:absolute;top:9px;height:4px;background:var(--green);border-radius:2px}
+.trk .a,.trk .b{position:absolute;top:4px;width:14px;height:14px;border-radius:50%;margin-left:-7px}
+.trk .a{background:var(--card);border:2px solid var(--soft)}
+.trk .b{background:var(--green)}
+.db .v{white-space:nowrap;text-align:right}
+.mn{border-left:4px solid var(--green);background:var(--bg);border-radius:6px;padding:8px 12px;margin:8px 0}
+.mn small{display:block;color:var(--soft);font-size:13px}
+.empty{color:var(--soft);font-size:15px;margin:6px 0}
+textarea{width:100%;min-height:84px;font:13px/1.4 ui-monospace,Menlo,monospace;border:1.5px solid var(--line);border-radius:8px;padding:8px;background:var(--bg);color:var(--ink);overflow-wrap:anywhere}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+button{font:inherit;font-weight:500;border-radius:10px;min-height:44px;padding:8px 16px;cursor:pointer;border:1.5px solid var(--green);background:var(--bg);color:var(--ink)}
+button:hover{background:var(--mist)}
+button.warn{border-color:var(--red);color:var(--red)}
+.msg{font-size:14px;color:var(--green);min-height:1.4em;margin-top:6px}
+.demo{background:var(--ink);color:var(--bg);font-size:14px;padding:10px max(5vw,16px);text-align:center}
+.demo[hidden]{display:none}
+footer{font-size:13px;color:var(--soft)}
+</style>
+
+<div class="demo" id="demo" hidden>這是示範畫面。在這個網站上完第一堂課後，這裡就會換成你自己的紀錄。</div>
+<header class="band">
+  <div class="in top">
+    <div>
+      <h1>包包的學習旅程</h1>
+      <p class="sub">Security+ → 滲透測試入門 → OSCP+ → CISSP</p>
+      <div class="hero"><div id="bao"></div><p class="bub" id="say">準備好了就出發。</p></div>
+      <a class="cta" id="go" href="learn/">繼續上課 →</a>
+    </div>
+    <div class="figs" id="figs"></div>
+  </div>
+</header>
+
+<section class="band">
+  <div class="in">
+    <h2>第一個月的郵路</h2>
+    <p class="note">每一站是一堂課。上完一堂，包包就往前走一站。</p>
+    <div id="route"></div>
+    <div class="far" id="far"></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="in two">
+    <div class="panel">
+      <h2>集郵冊</h2>
+      <p class="note" id="stampnote"></p>
+      <div class="stamps" id="stamps"></div>
+    </div>
+    <div>
+      <div class="panel">
+        <h2>郵戳日曆</h2>
+        <p class="note" id="calnote"></p>
+        <div class="cal" id="cal"></div>
+        <div class="dl"><span>12 週前</span><span>今天</span></div>
+      </div>
+      <div class="panel">
+        <h2>記憶卡信箱</h2>
+        <p class="note" id="mcnote"></p>
+        <div class="boxes" id="boxes"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="in two">
+    <div class="panel">
+      <h2>重點記住了多少</h2>
+      <p class="note">連續答對又有把握算「快記住了」，隔天以後再答對一次才算「記住了」。</p>
+      <div class="kl" id="kl"></div>
+    </div>
+    <div>
+      <div class="panel">
+        <h2>課前和隨堂差多少</h2>
+        <p class="note">空心點是課前小測，實心點是隨堂測驗。</p>
+        <div id="dumb"></div>
+      </div>
+      <div class="panel">
+        <h2>我的口訣本</h2>
+        <p class="note">上課時你自己編的口訣都收在這裡。</p>
+        <div id="mine"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="in panel">
+    <h2>進度搬家</h2>
+    <p class="note">手機和電腦的紀錄是分開的。在舊的那台按「複製進度碼」，到新的那台貼上再按「匯入」。匯入會蓋掉那台原本的紀錄。</p>
+    <textarea id="code" aria-label="進度碼" placeholder="把進度碼貼在這裡"></textarea>
+    <div class="btns"><button id="cp">複製進度碼</button><button id="im" class="warn">匯入</button></div>
+    <div class="msg" id="msg"></div>
+  </div>
+</section>
+
+<footer class="band in" style="padding-top:0">紀錄只存在這台裝置的瀏覽器，不會上傳到任何地方。</footer>
+
+<script>
+{
+const KEY='baobao-course-v1';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const shift=n=>{const d=new Date();d.setDate(d.getDate()+n);return d};
+const TODAY=ymd(new Date());
+const WEEKS=[['W1','網路基礎','--w1'],['W2','資安總論','--w2'],['W3','威脅與社交工程','--w3'],['W4','攻擊與緩解','--w4']];
+const T=['','OSI 七層','TCP、UDP 與 port','IP、子網與 NAT','DNS、DHCP、ARP','第 1 週總複習'];
+for(let d=6;d<=10;d++)T[d]='資安總論 '+(d-5)+'/5';
+for(let d=11;d<=15;d++)T[d]='威脅與社交工程 '+(d-10)+'/5';
+for(let d=16;d<=20;d++)T[d]='攻擊與緩解 '+(d-15)+'/5';
+const N=20;
+const KC={K1:'分層的目的',K2:'OSI 層序',K3:'各層職責',K4:'協定與設備歸層',K5:'封裝與 PDU',K6:'TCP/IP 四層對照',K7:'層次決定控制措施',K8:'TCP 與 UDP',K9:'三向交握與 SYN Flood',K10:'明文服務換加密版',K11:'IP 位址與 CIDR',K12:'算可用位址',K13:'私有、APIPA 與本機位址',K14:'NAT 與 PAT'};
+const KDAY={1:['K1','K2','K3','K4','K5','K6','K7'],2:['K8','K9','K10'],3:['K11','K12','K13','K14']};
+const EXAM=new Date(2027,2,1);
+const FAR=[['Security+','目標 2027 年 3 月'],['滲透測試入門','2027 年春天到夏天'],['OSCP+','目標 2027 年 12 月'],['CISSP','累積工作經驗後']];
+
+const PXS={base:['..oooooooooo..','.owwwwwwwwwwo.','owtwwwwwwwwtwo','owwttwwwwttwwo','owwwwthhtwwwwo','owweewwwweewwo','owweewwwweewwo','M1','M2','.owwwwwwwwwwo.','..oooooooooo..','...oo....oo...'],happy:['owpwwowwowwpwo','owwwwwoowwwwwo'],calm:['owpwwwwwwwwpwo','owwwwwoowwwwwo']};
+const PXC={o:'#3a2a1c',w:'#fffaf0',t:'#d9b77a',h:'#e05a4f',p:'#f29ca3',e:'#3a2a1c'};
+function rects(mood){const rows=PXS.base.map(r=>r==='M1'?PXS[mood][0]:r==='M2'?PXS[mood][1]:r);let r='';rows.forEach((row,y)=>[...row].forEach((ch,x)=>{if(PXC[ch])r+=`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${PXC[ch]}"/>`}));return r}
+const px=(mood,w,cls)=>`<svg class="px ${cls||''}" width="${w}" height="${Math.round(w*12/14)}" viewBox="0 0 14 12" role="img" aria-label="包包">${rects(mood)}</svg>`;
+
+function sample(){
+  const at=n=>{const d=shift(-n);d.setHours(21,0,0,0);return d.toISOString()};
+  const day=(ks,n,preOk)=>{const log=[];ks.forEach((k,i)=>log.push({k,ph:'pre',ok:i%3===0||i<preOk,conf:1,t:at(n)}));ks.forEach((k,i)=>{log.push({k,ph:'lesson',ok:i!==2,conf:1,t:at(n)});log.push({k,ph:'mix',ok:true,conf:2,t:at(n)})});ks.forEach((k,i)=>log.push({k,ph:'post',ok:i!==1,conf:2,t:at(n)}));return log};
+  const d1=day(KDAY[1],9,1),d2=day(KDAY[2],8,0),d3=day(KDAY[3],5,1);
+  ['K2','K4','K7'].forEach(k=>d2.unshift({k,ph:'rev',ok:true,conf:2,t:at(8)}));
+  ['K8','K10'].forEach(k=>d3.unshift({k,ph:'rev',ok:true,conf:2,t:at(5)}));
+  const extra=[13,12,11,10,6,4,2,1].map(n=>({k:'MC',ph:'mc',ok:true,conf:2,t:at(n)}));
+  const mc={};const ids=['p20','p22','p23','p25','p53','p80','p110','p143','p161','p443','p445','p3389','p67','p123','p389','p636'];
+  ids.forEach((id,i)=>{const box=[1,2,3,4,5,2,1,3,2,4,1,2,1,1,2,3][i];mc[id]={box,due:ymd(shift(i%5===0?0:box*2-1))}});
+  return{cur:null,days:{1:{phase:'done',log:d1},2:{phase:'done',log:d2.concat(extra)},3:{phase:'mix',log:d3}},mc,mine:{K2:'披薩別亂丟：Please Do Not Throw Sausage Pizza Away，從地板往上數',K5:'段包框位，像剝洋蔥一樣一層一層拆',K9:'敲門、應門、進門，只敲不進就是 SYN Flood'}};
+}
+
+let G=null,demo=false;
+try{const v=localStorage.getItem(KEY);if(v)G=JSON.parse(v)}catch(e){}
+if(!G||!G.days||!Object.values(G.days).some(s=>s&&s.phase&&s.phase!=='intro')){G=sample();demo=true}
+G.mc=G.mc||{};G.mine=G.mine||{};
+$('demo').hidden=!demo;
+
+const S=d=>G.days[d]||G.days[String(d)];
+const isDone=d=>S(d)&&S(d).phase==='done';
+const isHalf=d=>S(d)&&S(d).phase&&S(d).phase!=='intro'&&S(d).phase!=='done';
+let nDone=0;for(let d=1;d<=N;d++)if(isDone(d))nDone++;
+let cur=1;while(cur<=N&&isDone(cur))cur++;
+const allLog=[];Object.keys(G.days).forEach(d=>(S(d).log||[]).forEach(r=>allLog.push(Object.assign({day:+d},r))));
+const dateOf=r=>r.t?ymd(new Date(r.t)):null;
+const act={};allLog.forEach(r=>{const k=dateOf(r);if(k)act[k]=(act[k]||0)+1});
+const doneDate={};for(let d=1;d<=N;d++)if(isDone(d)){const s=S(d);const ts=s.end?new Date(s.end):(s.log||[]).length?new Date(s.log[s.log.length-1].t):null;if(ts)doneDate[d]=ts}
+let streak=0;{const d=new Date();if(!act[ymd(d)])d.setDate(d.getDate()-1);while(act[ymd(d)]){streak++;d.setDate(d.getDate()-1)}}
+const cards=Object.values(G.mc);const due=cards.filter(c=>c.due<=TODAY).length;
+const toExam=Math.max(0,Math.ceil((EXAM-new Date())/864e5));
+
+/* header */
+const half=cur<=N&&isHalf(cur);
+let say;
+if(demo)say='嗨，我是<b>包包</b>！這裡會記下你一路上完的課、讀書的日子和記憶卡。';
+else if(due)say=`今天有 <b>${due}</b> 張記憶卡到期，先花 ${Math.max(1,Math.round(due/3))} 分鐘練完，再上新課。`;
+else if(cur>N)say='第一個月的 20 堂課全部上完了！下一站是 Security+ 模擬考。';
+else if(half)say=`第 ${cur} 天「${esc(T[cur])}」上到一半，從上次停的地方接著上。`;
+else if(streak>=3)say=`已經連續 <b>${streak}</b> 天了！今天上第 ${cur} 天「${esc(T[cur])}」。`;
+else say=`今天上第 ${cur} 天「${esc(T[cur])}」，大約 25 到 30 分鐘。`;
+$('say').innerHTML=say;
+$('bao').innerHTML=px(due||half?'calm':'happy',84,'bob');
+if(cur<=N)$('go').textContent=(half?'接著上第 ':'開始上第 ')+cur+' 天 →';else $('go').textContent='打開課程表 →';
+const fig=(v,l)=>`<div class="fg"><b>${v}</b><span>${l}</span></div>`;
+$('figs').innerHTML=fig(nDone+'<small style="font-size:.5em">/'+N+'</small>','堂課上完了')+fig(streak,'天連續讀書')+fig(due,'張記憶卡今天到期')+fig(toExam,'天到 Security+ 目標月');
+
+/* route */
+const route=$('route');
+function drawRoute(){
+  const W=route.clientWidth||700;const narrow=W<600;const cols=narrow?5:10;const rows=Math.ceil(N/cols);
+  const mx=narrow?40:56,top=78,gap=narrow?104:118,H=top+(rows-1)*gap+56,step=(W-2*mx)/(cols-1),b=mx-8;
+  const P=[];for(let i=0;i<N;i++){const r=Math.floor(i/cols),c=i%cols;P.push([mx+(r%2?cols-1-c:c)*step,top+r*gap])}
+  const path=n=>{let d=`M${P[0][0]},${P[0][1]}`;for(let i=1;i<n;i++){const[x,y]=P[i],[,py]=P[i-1];if(y===py)d+=`L${x},${y}`;else{const s=x>W/2?1:-1;d+=`C${x+s*b*1.3},${py} ${x+s*b*1.3},${y} ${x},${y}`}}return d};
+  const reach=Math.min(N,cur);
+  let o=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="第一個月 20 堂課的進度路線，目前在第 ${Math.min(cur,N)} 站">`;
+  o+=`<path d="${path(N)}" fill="none" stroke="var(--line)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`;
+  o+=`<path d="${path(N)}" fill="none" stroke="var(--card)" stroke-width="2" stroke-dasharray="6 8"/>`;
+  if(reach>1)o+=`<path d="${path(reach)}" fill="none" stroke="var(--green)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`;
+  P.forEach(([x,y],i)=>{const d=i+1,w=WEEKS[Math.floor(i/5)];
+    if(i%5===0){const anc=x<W*0.15?'start':x>W*0.85?'end':'middle';const lx=anc==='start'?x-16:anc==='end'?x+16:x;o+=`<text x="${lx}" y="${y+40}" text-anchor="${anc}" font-size="13" fill="var(${w[2]})" font-weight="700">${w[0]} ${w[1]}</text>`}
+    if(isDone(d))o+=`<circle cx="${x}" cy="${y}" r="16" fill="var(${w[2]})"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">${d}</text>`;
+    else if(d===cur)o+=`<circle cx="${x}" cy="${y}" r="17" fill="var(--card)" stroke="var(--ink)" stroke-width="3"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">${d}</text>`;
+    else o+=`<circle cx="${x}" cy="${y}" r="14" fill="var(--bg)" stroke="var(${w[2]})" stroke-width="2" stroke-dasharray="3 3"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="13" fill="var(--soft)">${d}</text>`});
+  const[bx,by]=P[Math.min(cur,N)-1];
+  o+=`<g class="bob"><svg x="${bx-24}" y="${by-66}" width="48" height="41" viewBox="0 0 14 12" style="image-rendering:pixelated" shape-rendering="crispEdges">${rects(cur>N?'happy':'calm')}</svg></g>`;
+  route.innerHTML=o+'</svg>';
+}
+const ro=new ResizeObserver(drawRoute);ro.observe(route);drawRoute();
+$('far').innerHTML=FAR.map((f,i)=>`<div class="${i===0?'now':''}"><b>${f[0]}</b>${f[1]}</div>`).join('');
+
+/* stamps */
+$('stampnote').textContent=nDone?`已經收了 ${nDone} 張，還差 ${N-nDone} 張集滿第一個月。`:'上完第一堂課就會拿到第一張郵票。';
+let sh='';for(let d=1;d<=N;d++){const w=WEEKS[Math.floor((d-1)/5)];const cls=isDone(d)?'':isHalf(d)?'half':'no';
+  const dt=doneDate[d];const pm=dt?`<span class="pm">${pad(dt.getMonth()+1)}.${pad(dt.getDate())}<br>收件</span>`:'';
+  sh+=`<div class="st ${cls}" style="--c:var(${w[2]})"><div class="f"><b>${d}</b><small>${esc(T[d])}${cls==='half'?'<br>上到一半':''}</small></div>${pm}</div>`}
+$('stamps').innerHTML=sh;
+
+/* calendar: 12 weeks, columns are Monday-start weeks */
+const start=new Date();start.setDate(start.getDate()-((start.getDay()+6)%7)-77);
+let ch='',studied=0;for(let i=0;i<84;i++){const d=new Date(start);d.setDate(start.getDate()+i);const k=ymd(d);const n=act[k]||0;if(n)studied++;
+  const fu=k>TODAY;ch+=`<div class="cd${n?' on':''}${n>=15?' lot':''}${k===TODAY?' td':''}${fu?' fu':''}" title="${k}${n?'，作答 '+n+' 題':''}">${n?(d.getDate()):''}</div>`}
+$('cal').innerHTML=ch;
+$('calnote').textContent=studied?`最近 12 週有 ${studied} 天蓋了郵戳。`+(streak?`目前連續 ${streak} 天。`:'今天還沒蓋，上一堂課或練幾張記憶卡就有。'):'讀書的日子會在這裡蓋上郵戳。';
+
+/* memory cards */
+const box=[0,0,0,0,0],bdue=[0,0,0,0,0];cards.forEach(c=>{const i=Math.min(5,Math.max(1,c.box||1))-1;box[i]++;if(c.due<=TODAY)bdue[i]++});
+const gaps=['隔 1 天','隔 3 天','隔 7 天','隔 14 天','隔 30 天'];
+$('boxes').innerHTML=box.map((n,i)=>`<div class="mb"><div class="slot">${Array.from({length:Math.min(n,12)},(_,j)=>`<i class="${j<bdue[i]?'due':''}"></i>`).join('')}</div><b>${n}</b>${gaps[i]}</div>`).join('');
+$('mcnote').textContent=cards.length?`一共 ${cards.length} 張。答對又有把握，卡片就搬到右邊一格，隔更久才回來。紅色是今天到期的。`:'第 2 天的課會開始發 port 號記憶卡。';
+
+/* key points */
+function lvl(k){const l=allLog.filter(r=>r.k===k&&r.ph!=='pre');if(!l.length)return 0;const good=new Set(l.filter(r=>r.ok&&r.conf>0).map(dateOf));if(good.size>=2)return 3;const last=l.slice(-2);return last.length===2&&last.every(r=>r.ok&&r.conf>0)?2:1}
+const LV=['還沒學','練習中','快記住了','記住了'];
+let kh='';Object.keys(KDAY).forEach(d=>{kh+=`<div class="kgrp">第 ${d} 天：${esc(T[d])}</div>`;KDAY[d].forEach(k=>{const v=lvl(k);kh+=`<div class="kr l${v}"><span class="id">${k}</span><span>${KC[k]}</span><span class="dots" title="${LV[v]}" aria-label="${LV[v]}">${[1,2,3].map(j=>`<i class="${v>=j?'f':''}"></i>`).join('')}</span></div>`})});
+$('kl').innerHTML=kh;
+
+/* pre vs post */
+const pct=(l,ph)=>{const a=l.filter(r=>r.ph===ph);return a.length?Math.round(a.filter(r=>r.ok).length/a.length*100):null};
+let dh='';for(let d=1;d<=N;d++){const s=S(d);if(!s||!s.log)continue;const a=pct(s.log,'pre'),b=pct(s.log,'post');if(a===null)continue;
+  dh+=`<div class="db"><span>第 ${d} 天</span><div class="trk">${b!==null?`<span class="seg" style="left:${Math.min(a,b)}%;width:${Math.abs(b-a)}%"></span><span class="b" style="left:${b}%"></span>`:''}<span class="a" style="left:${a}%"></span></div><span class="v lat">${a}%${b!==null?' → <b>'+b+'%</b>':' → 上課中'}</span></div>`}
+$('dumb').innerHTML=dh||'<p class="empty">上完第一堂課的隨堂測驗後，這裡會畫出你進步了多少。</p>';
+
+/* own mnemonics */
+const mk=Object.keys(G.mine).filter(k=>G.mine[k]);
+$('mine').innerHTML=mk.length?mk.map(k=>`<div class="mn"><small>${k} ${KC[k]?esc(KC[k]):''}</small>${esc(G.mine[k])}</div>`).join(''):'<p class="empty">還沒有。上課讀重點卡時，可以在卡片下面寫自己的口訣。</p>';
+
+/* export / import */
+const enc=s=>btoa(unescape(encodeURIComponent(s))),dec=s=>decodeURIComponent(escape(atob(s.trim())));
+let armed=false;
+$('cp').onclick=async()=>{let raw=null;try{raw=localStorage.getItem(KEY)}catch(e){}
+  if(!raw){$('msg').textContent='這台裝置還沒有紀錄，沒有東西可以複製。';return}
+  const c='BAO1:'+enc(raw);$('code').value=c;$('code').select();
+  try{await navigator.clipboard.writeText(c);$('msg').textContent='已經複製了，到另一台貼上就好。'}catch(e){$('msg').textContent='進度碼已經放在上面的框裡，請手動全選複製。'}};
+$('im').onclick=()=>{const v=$('code').value.trim();let data;
+  try{if(!v.startsWith('BAO1:'))throw 0;data=JSON.parse(dec(v.slice(5)));if(!data.days)throw 0}catch(e){$('msg').textContent='這組進度碼看起來不完整，請重新複製一次。';armed=false;return}
+  if(!armed){armed=true;$('im').textContent='確定要蓋掉這台的紀錄嗎？再按一次';return}
+  try{localStorage.setItem(KEY,JSON.stringify(data));$('msg').textContent='匯入好了，重新整理中…';setTimeout(()=>location.reload(),600)}catch(e){$('msg').textContent='這個瀏覽器不讓網頁存資料，匯入失敗。'}};
+}
+</script>

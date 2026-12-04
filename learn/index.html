@@ -1,0 +1,448 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>跟著包包學網路 第 1 天</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, game-like but calm
+   IDEA follow 包包 the packet down the OSI stack; the stack is the instrument you answer on
+   PICTURE the 7-layer tower, drawn as stacked strata, used to answer layer tickets; a K1–K7 mastery strip
+   COLOUR beige paper ground, warm brown ink, leaf green for correct, tan header band, red only for wrong; 8-bit mascot 包包 (a little packet)
+   TYPE Space Grotesk for numbers and Latin, Noto Sans TC for text
+   LAYOUT laptop: ticket card left wide, sidebar map right; phone: slim progress bar, ticket card, tower inside card */
+:root{color-scheme:light dark;--bg:light-dark(#f6efdf,#1d1812);--ink:light-dark(#2b2118,#f1e6d2);--soft:light-dark(#6e5f4c,#bfae94);--line:light-dark(#e2d3b4,#3a3024);--green:light-dark(#2e9459,#5cc98a);--mist:light-dark(#e7f1df,#233024);--mist2:light-dark(#cfe6c6,#2c4430);--red:light-dark(#c8432f,#ff7a66);--redmist:light-dark(#f8e1d8,#3a1f18);--card:light-dark(#fffaf0,#262017);--tan:light-dark(#ead7ad,#2e261b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip;margin:0}
+.lat{font-family:"Space Grotesk","Noto Sans TC",sans-serif}
+.band{padding-block:clamp(18px,3vw,36px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header.band{background:var(--tan);color:var(--ink);padding-block:18px;position:relative;padding-right:calc(max(5vw,16px) + 84px)}
+.hm{position:absolute;right:max(5vw,16px);top:50%;transform:translateY(-50%)}
+.px{image-rendering:pixelated;shape-rendering:crispEdges;display:block}
+.bob{animation:bob .6s ease-in-out 2}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@media(prefers-reduced-motion:reduce){.bob{animation:none}}
+.fb .px,.mnb .px{float:right;margin:0 0 6px 12px}
+.hero{display:flex;gap:16px;align-items:center;margin:8px 0 6px}
+.hero .px{flex:none}
+@media(max-width:480px){.hero .px{width:64px;height:55px}}
+.hero p{margin:0;background:var(--mist);border-radius:12px;padding:10px 14px;position:relative}
+header h1{margin:0;font:700 clamp(24px,4vw,36px)/1.1 "Space Grotesk","Noto Sans TC";letter-spacing:-.02em}
+header p{margin:4px 0 0;opacity:.92;font-size:15px}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.steps span{font-size:13px;padding:3px 10px;border-radius:99px;background:color-mix(in srgb,var(--ink) 9%,transparent)}
+.steps span.on{background:var(--ink);color:var(--bg);font-weight:700}
+.steps span.done{opacity:.6}
+.wrap{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}aside{order:-1}}
+.ticket{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,28px)}
+.tag{display:inline-block;font-size:13px;color:var(--soft);margin-bottom:6px}
+.tag b{color:var(--green)}
+.q{font-size:clamp(18px,2.4vw,21px);font-weight:500;line-height:1.5;margin:0 0 16px}
+.opts{display:grid;gap:10px}
+.opt{display:block;width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;min-height:48px;cursor:pointer}
+.opt:hover{border-color:var(--green)}
+.opt.sel{border-color:var(--green);background:var(--mist);box-shadow:inset 4px 0 0 var(--green)}
+.opt.ok{border-color:var(--green);background:var(--mist)}
+.opt.bad{border-color:var(--red);background:var(--redmist)}
+.conf{margin-top:18px;padding-top:14px;border-top:1px dashed var(--line)}
+.conf p{margin:0 0 8px;font-size:14px;color:var(--soft)}
+.cb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+button.c,button.go{font:inherit;font-weight:500;border-radius:10px;min-height:48px;cursor:pointer;padding:8px 10px}
+button.c{background:var(--bg);color:var(--ink);border:1.5px solid var(--green)}
+button.c:disabled{opacity:.35;cursor:not-allowed;border-color:var(--line)}
+button.c:not(:disabled):hover{background:var(--mist)}
+button.go{background:var(--green);color:#fff;border:0;padding:10px 22px}
+button.ghost{font:inherit;background:none;border:1.5px solid var(--line);color:var(--ink);border-radius:10px;min-height:44px;padding:8px 16px;cursor:pointer}
+.tower{display:grid;gap:4px;margin:4px 0 4px}
+.lay{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;gap:10px;width:100%;font:inherit;color:var(--ink);text-align:left;border:1.5px solid transparent;border-radius:8px;padding:8px 12px;min-height:46px;cursor:pointer}
+.lay .n{font:700 22px/1 "Space Grotesk";color:var(--green)}
+.lay .nm{font-weight:500}
+.lay .en{font-size:13px;color:var(--soft);margin-left:6px}
+.lay.sel{border-color:var(--green);box-shadow:inset 5px 0 0 var(--green)}
+.lay.ok{border-color:var(--green)}
+.lay.bad{border-color:var(--red);background:var(--redmist)!important}
+.lay.empty .nm,.lay.empty .en{visibility:hidden}
+.lay:disabled{cursor:default}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.tile{font:inherit;border:1.5px solid var(--green);background:var(--bg);color:var(--ink);border-radius:99px;padding:8px 14px;min-height:44px;cursor:pointer}
+.tile.used{visibility:hidden}
+.shake{animation:sh .3s}
+@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@media(prefers-reduced-motion:reduce){.shake{animation:none}}
+.fb{margin-top:18px;border-radius:12px;padding:16px 18px;background:var(--mist)}
+.fb.bad{background:var(--redmist)}
+.fb h3{margin:0 0 8px;font-size:18px}
+.fb dl{margin:0;display:grid;gap:8px}
+.fb dt{font-size:13px;color:var(--soft)}
+.fb dd{margin:0}
+.rule{font-weight:700}
+.danger{display:inline-block;background:var(--red);color:#fff;font-size:13px;border-radius:6px;padding:2px 8px;margin-bottom:8px}
+.card h2{margin:0 0 6px;font-size:clamp(22px,3vw,28px);letter-spacing:-.01em}
+.card .ana{background:var(--mist);border-radius:12px;padding:14px 16px;margin:14px 0}
+.card ul{padding-left:20px;margin:8px 0}
+.card li{margin:4px 0}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:20px}
+aside .box{border:1px solid var(--line);border-radius:14px;padding:16px}
+aside h2{font-size:15px;margin:0 0 10px}
+.map{display:grid;gap:6px}
+.kn{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:8px;align-items:center;font-size:14px}
+.kn .id{font:700 14px "Space Grotesk";border-radius:6px;text-align:center;padding:3px 0;border:1.5px solid var(--line);color:var(--soft)}
+.kn.learn .id{border-color:var(--green);color:var(--green)}
+.kn.hold .id{background:var(--mist2);border-color:var(--green);color:var(--ink)}
+.kn .st{font-size:12px;color:var(--soft);white-space:nowrap}
+.bar{height:6px;background:var(--line);border-radius:3px;margin:12px 0 4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--green);width:0;transition:width .3s}
+.small{font-size:13px;color:var(--soft)}
+@media(max-width:860px){aside .map{grid-template-columns:repeat(7,minmax(0,1fr))}aside .kn{grid-template-columns:1fr}aside .kn .nm,aside .kn .st{display:none}aside h2{display:none}aside .box{padding:10px}}
+table.res{width:100%;border-collapse:collapse;font-size:15px}
+.res th,.res td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+.res td.c{text-align:center;white-space:nowrap}
+.scroll{overflow-x:auto}
+.y{color:var(--green);font-weight:700}.n0{color:var(--red);font-weight:700}
+textarea{width:100%;min-height:120px;font:13px/1.4 ui-monospace,monospace;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg);color:var(--ink)}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick button{font:inherit;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;min-height:44px;padding:6px 12px;cursor:pointer}
+.pick button.sel{border-color:var(--green);background:var(--mist)}
+
+.mnb{border:2px dashed var(--green);border-radius:12px;padding:12px 16px;margin:14px 0}
+.mnb p{margin:4px 0 10px;font-size:18px;font-weight:700}
+.mnb label{display:block;font-size:13px;color:var(--soft);margin-bottom:6px}
+.mnb input{width:100%;font:16px inherit;font-family:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.mn{margin:10px 0 0;padding:8px 12px;border-left:4px solid var(--green);background:var(--bg);border-radius:6px}
+h3.sec{margin:26px 0 8px;font-size:18px}
+.days{display:grid;gap:10px;margin:14px 0}
+.dayb{display:flex;gap:12px;align-items:center;text-align:left;font:inherit;width:100%;border:1.5px solid var(--line);background:var(--card,var(--bg));color:var(--ink);border-radius:12px;padding:12px 14px;min-height:56px;cursor:pointer}
+.dayb:hover{border-color:var(--green)}
+.dayb .dn{flex:none;width:40px;height:40px;border-radius:10px;background:var(--mist);display:grid;place-items:center;font-weight:700}
+.dayb b{display:block}.dayb small{color:var(--soft)}
+.dayb.off{opacity:.55;cursor:default}
+.dayb.off:hover{border-color:var(--line)}
+.mcbox{border:2px solid var(--green);border-radius:12px;padding:14px 16px;margin:14px 0;background:var(--mist)}
+.opts.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mcq{font-size:28px;font-weight:700;text-align:center;margin:18px 0}
+ol.slots{padding-left:22px}
+ol.slots li{border:1.5px dashed var(--line);border-radius:8px;padding:8px 10px;margin:6px 0;min-height:22px}
+ol.slots li.ok{border-style:solid;border-color:var(--green);background:var(--mist)}
+button.go:disabled{opacity:.45;cursor:default}
+</style>
+
+<header class="band">
+  <h1 id="h1">跟著包包學網路</h1>
+  <p id="sub">Security+ 第 1 週：網路基礎。每天約 25–30 分鐘。</p>
+  <div class="steps" id="steps"></div>
+  <div class="hm" id="hm"></div>
+</header>
+<div class="band">
+  <div class="wrap">
+    <main id="main"></main>
+    <aside>
+      <div class="box">
+        <h2 id="sideh">今天的重點</h2>
+        <div class="map" id="map"></div>
+        <div class="bar"><i id="prog"></i></div>
+        <div class="small" id="progt"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script>
+{
+const L=[null,['實體層','Physical'],['資料鏈結層','Data Link'],['網路層','Network'],['傳輸層','Transport'],['會談層','Session'],['表現層','Presentation'],['應用層','Application']];
+const KC={K1:'分層的目的',K2:'OSI 層序',K3:'各層職責',K4:'協定與設備歸層',K5:'封裝與 PDU',K6:'TCP/IP 四層對照',K7:'層次決定控制措施',K8:'TCP 與 UDP',K9:'三向交握與 SYN Flood',K10:'明文服務換加密版'};
+const M={
+M1:['層號上下顛倒','課本表格常把第 7 層寫在最上面，眼睛自然從上往下數。','OSI 的層號一律從最底下的實體層算起：實體層是 1，應用層是 7。','先找到最底下的實體層當 1，再往上數。'],
+M2:['交換器與路由器搞混','兩者都是「轉送資料的盒子」，外觀也像。','交換器在同一個區網內看 MAC 位址（第 2 層）；路由器跨網段看 IP 位址（第 3 層）。','MAC 對第 2 層，IP 對第 3 層。'],
+M3:['以為防護設備看得到所有東西','「防火牆」聽起來像一道萬能的牆。','每個設備只看得懂自己那幾層：傳統防火牆只看 IP 與 port（第 3–4 層），不拆開內容；WAF 才讀 HTTP 內容（第 7 層）。','問自己：這個設備讀得到攻擊藏的那一層嗎？'],
+M4:['資料單位名稱錯位','日常把所有東西都叫「封包」。','第 4 層叫 segment，第 3 層叫 packet，第 2 層叫 frame，第 1 層是 bits。','由上往下：段、包、框、位元。'],
+M5:['把「可靠」當成「安全」','TCP 會確認送達，聽起來比較安全。','可靠是指會重傳、有順序；安全是指加密與驗證。TCP 與 UDP 都不加密。','可靠不等於加密。'],
+M6:['以為 SYN Flood 是灌大量資料','名字有 Flood，很容易聯想到塞爆頻寬。','SYN Flood 只送第一步 SYN，永遠不回最後的 ACK，讓伺服器一直留位置等，把「半開連線」的位置佔滿。','只敲門不進門，門口就被堵住。'],
+M7:['以為換 port 或關 port 就安全','port 號是看得見的設定，改它好像就有防護。','port 只決定「門牌」，不會加密也不檢查內容。明文協定換到別的 port 還是明文；攻擊也可以走你開著的合法 port。','換門牌不等於換鎖。'],
+M11:['以為 NAT 等於防火牆','NAT 讓外面看不到內部 IP，感覺像被保護。','NAT 只做位址轉換，不判斷流量該不該放行。','藏起地址不等於檢查包裹。'],
+M15:['以為兩個模型一層對一層','兩個模型同一天學，容易以為都有七層。','TCP/IP 只有四層：網路存取（1–2）、網際網路（3）、傳輸（4）、應用（5–7）。','4 層模型把 OSI 的上三層合成一層、下兩層合成一層。'],
+M16:['以為分層是為了加速或加密','「分層」聽起來像某種技術升級。','分層是分工：每層只管自己的事，改一層不影響其他層。速度與加密是別的機制。','分層 = 分工，換掉一層，其他層不用改。'],
+M17:['以為 SFTP 和 FTPS 是同一個','兩個名字只差字母順序。','SFTP 是借 SSH 通道傳檔（port 22）；FTPS 是 FTP 加上 TLS 加密（port 989/990）。','SFTP 搭 SSH 的便車，FTPS 是 FTP 穿上 TLS。']};
+const CARDS={
+K1:['為什麼網路要分層？','想像你寄一封國際信：<ul><li>你只管<b>寫內容</b>。</li><li>信封負責<b>收件地址</b>。</li><li>郵局決定<b>走哪條路線</b>。</li><li>卡車或飛機負責<b>實際運送</b>。</li></ul>每個人只管自己那一段。郵局把卡車換成飛機，你的信一個字都不用改。','網路通訊也這樣拆成好幾層，每層只負責一件事，改一層不會影響其他層。這叫「分層」。'],
+K2:['OSI 七層，從底下數起','OSI 模型把網路分成 7 層，<b>從最底下往上數</b>：<ul><li>1 實體層：電線、光纖裡的訊號</li><li>2 資料鏈結層：同一個區網內傳送</li><li>3 網路層：跨網路找路</li><li>4 傳輸層：端對端送達</li><li>5 會談層、6 表現層、7 應用層：越往上越接近你用的 App</li></ul>','口訣（由下往上）：<b>P</b>lease <b>D</b>o <b>N</b>ot <b>T</b>hrow <b>S</b>ausage <b>P</b>izza <b>A</b>way。Physical、Data Link、Network、Transport、Session、Presentation、Application。'],
+K3:['每一層在做什麼','用送貨來想：<ul><li>1 實體層＝道路：把資料變成電或光訊號。</li><li>2 資料鏈結層＝社區內送貨：看 <b>MAC 位址</b>（每張網卡的身分證）送到同一個區網的下一台。</li><li>3 網路層＝跨城市送貨：看 <b>IP 位址</b>，決定走哪條路。</li><li>4 傳輸層＝掛號與窗口：用 <b>port 號</b>分給正確的程式，並確認送達。</li><li>5 會談層：開始、維持、結束一段對話。</li><li>6 表現層：編碼、壓縮、加密。</li><li>7 應用層：你看得到的服務，例如網頁、Email。</li></ul>','考試最常考 2、3、4、7 層，先把這四層記牢。'],
+K4:['協定與設備住在哪一層','<ul><li>第 1 層：網路線、光纖、Hub</li><li>第 2 層：<b>交換器</b>、MAC 位址、VLAN、Ethernet、ARP</li><li>第 3 層：<b>路由器</b>、IP 位址、ICMP（ping 用的）</li><li>第 4 層：TCP、UDP、port 號</li><li>第 7 層：HTTP、DNS、SMTP（寄信）、SSH</li></ul>','判斷訣竅：設備看 MAC 就是第 2 層，看 IP 就是第 3 層。'],
+K5:['封裝：一層套一層信封','資料從應用層往下走，每經過一層就加上那一層的「標頭」，像信外面再套一個信封。每一層的資料有自己的名字：<ul><li>第 4 層：<b>segment</b>（段）</li><li>第 3 層：<b>packet</b>（封包）</li><li>第 2 層：<b>frame</b>（訊框）</li><li>第 1 層：<b>bits</b>（位元）</li></ul>','記法：由上往下「段、包、框、位元」。收件端則反過來一層一層拆開，叫解封裝。'],
+K6:['TCP/IP 模型只有四層','實際網路用的是 TCP/IP 模型，它把 OSI 合併成 4 層：<ul><li>網路存取層 = OSI 1–2</li><li>網際網路層 = OSI 3</li><li>傳輸層 = OSI 4</li><li>應用層 = OSI 5–7</li></ul>','OSI 是拿來溝通與分析的地圖，TCP/IP 是實際運作的模型。考題兩種都會用。'],
+K7:['設備只看得到自己那幾層','這是第一天最重要的一張卡，考試最愛考：<ul><li><b>傳統防火牆</b>像大樓警衛，只看信封上的地址與窗口（IP 與 port，第 3–4 層），<b>不拆信</b>。</li><li><b>WAF</b>（網頁應用程式防火牆）像拆信檢查員，會讀 HTTP 內容（第 7 層）。</li><li>同一個區網裡有人冒充（第 2 層），要靠交換器上的防護，遠在網站前面的設備看不到。</li></ul>','判斷題型：先問「攻擊藏在哪一層」，再問「這個控制措施看得到那一層嗎」。'],
+K8:['TCP 與 UDP：掛號信和傳單','兩個都在第 4 層傳輸層，個性完全不同：<ul><li><b>TCP</b>：先建立連線、按順序送、掉了會重傳。像掛號信，要對方簽收。用在網頁、Email、檔案傳輸、SSH。</li><li><b>UDP</b>：不建立連線、不保證送達，但快、負擔小。像發傳單，丟了就算。用在 DNS 查詢、直播串流、視訊通話、線上遊戲、DHCP。</li></ul>','考試陷阱：<b>可靠不等於安全</b>。TCP 和 UDP 都不加密，加密是 TLS、SSH 這些協定另外做的。'],
+K9:['三向交握：敲門、應門、進門','TCP 連線開始前，雙方要先打招呼三次：<ul><li>1 用戶端送 <b>SYN</b>：我想連線。</li><li>2 伺服器回 <b>SYN-ACK</b>：好，我也準備好了。</li><li>3 用戶端送 <b>ACK</b>：收到，開始傳。</li></ul>結束連線用 <b>FIN</b>（好好說再見），強制中斷用 <b>RST</b>（直接掛電話）。','<b>SYN Flood</b>：攻擊者狂送 SYN，卻永遠不送最後的 ACK。伺服器每收到一個 SYN 就留一個位置等對方，位置被佔滿後，正常使用者就連不進來。這是阻斷服務攻擊（DoS），發生在第 4 層。'],
+K10:['明文服務換成加密版','有些老協定傳帳號密碼時完全不加密，任何人在中間都看得到。考試要你認得它們的加密替代：<ul><li>Telnet（23）→ <b>SSH（22）</b></li><li>FTP（20/21）→ <b>SFTP（22）</b>或 <b>FTPS（989/990）</b></li><li>HTTP（80）→ <b>HTTPS（443）</b></li><li>POP3（110）→ <b>POP3S（995）</b>；IMAP（143）→ <b>IMAPS（993）</b></li><li>LDAP（389）→ <b>LDAPS（636）</b>；SNMP v1/v2 → <b>SNMPv3</b></li></ul>','考題看到 23、21、80、110、143 開著，答案通常是「換成加密版本」，不是「換一個 port」。port 號本身不會加密任何東西。']};
+const MN={K1:'分層就是分工：換卡車，不用改信。',K2:'由下往上「實鏈網傳．會表應」，英文版 Please Do Not Throw Sausage Pizza Away。',K3:'2 看 MAC、3 看 IP、4 看 port、7 看內容。',K4:'交換器認 MAC 住 2 樓，路由器認 IP 住 3 樓。',K5:'從 4 樓往下「段、包、框、位元」。',K6:'下面兩層合一、上面三層合一，3 和 4 不動，所以 TCP/IP 只有 4 層。',K7:'警衛只看信封（防火牆看 IP 與 port），檢查員才拆信（WAF 看內容）。',K8:'TCP 像掛號信，要簽收；UDP 像發傳單，丟了就算。可靠不等於加密。',K9:'SYN 敲門、SYN-ACK 應門、ACK 進門；SYN Flood 是只敲門不進門。',K10:'明文老三樣 Telnet、FTP、HTTP，換成 SSH、SFTP 或 FTPS、HTTPS；多個 S，port 也跟著換。'};
+const PXS={base:['..oooooooooo..','.owwwwwwwwwwo.','owtwwwwwwwwtwo','owwttwwwwttwwo','owwwwthhtwwwwo','owweewwwweewwo','owweewwwweewwo','MOUTH1','MOUTH2','.owwwwwwwwwwo.','..oooooooooo..','...oo....oo...'],happy:['owpwwowwowwpwo','owwwwwoowwwwwo'],sad:['owpwwwoowwwpwo','owwwwowwowwwwo'],calm:['owpwwwwwwwwpwo','owwwwwoowwwwwo']};
+const PXC={o:'#3a2a1c',w:'#fffaf0',t:'#d9b77a',h:'#e05a4f',p:'#f29ca3',e:'#3a2a1c'};
+function px(mood,size,cls){const rows=PXS.base.map(r=>r==='MOUTH1'?PXS[mood][0]:r==='MOUTH2'?PXS[mood][1]:r);let r='';rows.forEach((row,y)=>[...row].forEach((ch,x)=>{if(PXC[ch])r+=`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${PXC[ch]}"/>`}));if(mood==='sad')r+='<rect x="11" y="4" width="1" height="2" fill="#7fc4f0"/>';return`<svg class="px ${cls||''}" width="${size}" height="${Math.round(size*12/14)}" viewBox="0 0 14 12" role="img" aria-label="吉祥物包包">${r}</svg>`}
+const C=(q,k,opts,extra)=>Object.assign({type:'choice',q,k,opts},extra||{});
+const Y=(q,k,ans,wrong,extra)=>Object.assign({type:'layer',q,k,ans,wrong:wrong||{}},extra||{});
+const I={
+p1:C('網路通訊為什麼要分層？','K1',[['讓每層只管一件事，改一層不影響其他層',1],['讓資料傳得更快',0,'M16'],['讓資料自動加密',0,'M16'],['讓防火牆能擋下所有攻擊',0,'M3']]),
+p2:C('OSI 模型由下往上數，第 3 層是？','K2',[['網路層',1],['會談層',0,'M1'],['資料鏈結層',0],['傳輸層',0]]),
+p3:C('「在同一個區網內，用 MAC 位址把資料送到下一台設備」是第幾層的工作？','K3',[['第 2 層',1],['第 3 層',0,'M2'],['第 1 層',0],['第 4 層',0]]),
+p4:C('交換器主要運作在哪一層？','K4',[['第 2 層',1],['第 3 層',0,'M2'],['第 1 層',0],['第 7 層',0,'M3']]),
+p5:C('第 4 層（傳輸層）的資料單位叫什麼？','K5',[['segment',1],['packet',0,'M4'],['frame',0,'M4'],['bits',0]]),
+p6:C('TCP/IP 模型的「應用層」對應 OSI 哪幾層？','K6',[['第 5–7 層',1],['只有第 7 層',0,'M15'],['第 4–7 層',0],['第 6–7 層',0]]),
+p7:C('一個只看 IP 與 port 的防火牆，擋得住藏在網頁請求內容裡的 SQL Injection 嗎？','K7',[['擋不住，需要能讀內容的 WAF',1],['擋得住，防火牆會檢查所有流量',0,'M3'],['擋得住，只要把其他 port 都關掉',0,'M7'],['擋不住，要改用 UDP 才行',0,'M5']]),
+k1a:C('郵局把運送用的卡車全部換成飛機。寫信的人需要改信的內容嗎？','K1',[['不用，運送那一層換了，不影響寫內容那一層',1],['要，飛機比較快，信要寫短一點',0,'M16'],['要，換成飛機後信會自動加密',0,'M16']],{alt:'k1b',explain:'這就是分層的好處：下層換了，上層不用動。'}),
+k1b:C('公司把辦公室的網路線全部換成 Wi-Fi，員工用的網頁系統需要改程式嗎？','K1',[['不用，換的是最底下的傳送方式，網頁那一層不受影響',1],['要，Wi-Fi 比較快，網頁要重寫',0,'M16'],['要，Wi-Fi 會自動加密網頁內容',0,'M16']],{explain:'Wi-Fi 與網路線都是下層的傳送方式，網頁在第 7 層，分層讓它們互不影響。'}),
+k2o:{type:'order',k:'K2',q:'疊堆疊：從第 1 層開始，由下往上依序點出七層。'},
+k2a:C('由下往上數第 4 層是？','K2',[['傳輸層',1],['網路層',0],['會談層',0,'M1'],['資料鏈結層',0]],{alt:'k2b',explain:'1 實體、2 資料鏈結、3 網路、4 傳輸。'}),
+k2b:C('第 7 層是？','K2',[['應用層',1],['實體層',0,'M1'],['表現層',0],['傳輸層',0]],{explain:'第 7 層在最上面，最接近使用者。'}),
+k3a:Y('哪一層負責「跨網段決定封包要走哪條路」？點左邊的層。','K3',3,{2:'M2'},{alt:'k3d',explain:'跨網段找路用 IP，是第 3 層網路層。'}),
+k3b:Y('哪一層用 port 號，把資料交給正確的程式（例如網頁或 Email）？','K3',4,{},{explain:'port 號在第 4 層傳輸層。'}),
+k3c:Y('哪一層把資料變成網路線裡的電訊號或光纖裡的光？','K3',1,{},{explain:'訊號與線材是第 1 層實體層。'}),
+k3d:Y('哪一層在同一個區網內，靠 MAC 位址送到下一台？','K3',2,{3:'M2'},{explain:'MAC 是第 2 層。'}),
+k4a:Y('分揀：交換器（switch）放哪一層？','K4',2,{3:'M2'},{alt:'k4g',explain:'交換器看 MAC，第 2 層。'}),
+k4b:Y('分揀：路由器（router）放哪一層？','K4',3,{2:'M2'},{explain:'路由器看 IP，第 3 層。'}),
+k4c:Y('分揀：ICMP（ping 用的協定）放哪一層？','K4',3,{2:'M2'},{explain:'ICMP 與 IP 同在第 3 層。'}),
+k4d:Y('分揀：UDP 放哪一層？','K4',4,{},{explain:'TCP 與 UDP 都在第 4 層。'}),
+k4e:Y('分揀：HTTP（網頁）放哪一層？','K4',7,{},{explain:'HTTP 是應用層協定，第 7 層。'}),
+k4f:Y('分揀：VLAN 放哪一層？','K4',2,{3:'M2'},{explain:'VLAN 在交換器上切分區網，第 2 層。'}),
+k4g:Y('分揀：MAC 位址屬於哪一層？','K4',2,{3:'M2'},{explain:'MAC 是第 2 層的位址；IP 才是第 3 層。'}),
+k5a:C('資料在第 3 層叫什麼？','K5',[['packet',1],['segment',0,'M4'],['frame',0,'M4'],['bits',0]],{alt:'k5b',explain:'段（4）、包（3）、框（2）、位元（1）。'}),
+k5b:C('交換器在第 2 層轉送的資料單位叫什麼？','K5',[['frame',1],['packet',0,'M4'],['segment',0,'M4'],['bits',0]],{explain:'第 2 層是 frame。'}),
+k6a:C('TCP/IP 的「網際網路層」對應 OSI 哪一層？','K6',[['第 3 層',1],['第 2–3 層',0,'M2'],['TCP/IP 也有七層，一層對一層',0,'M15'],['第 3–4 層',0]],{alt:'k6b',explain:'網際網路層就是 OSI 第 3 層，IP 住在這裡。'}),
+k6b:C('TCP/IP 一共有幾層？','K6',[['4 層',1],['7 層',0,'M15'],['5 層',0],['3 層',0]],{explain:'網路存取、網際網路、傳輸、應用，共 4 層。'}),
+k7a:C('公司說：「我們只開 port 443 給網站，所以攻擊者沒辦法透過網站攻擊。」這說法對嗎？','K7',[['不對，攻擊可以走開著的 443，藏在合法連線的內容裡',1],['對，其他 port 都關了',0,'M7'],['對，防火牆會檢查 443 裡的所有內容',0,'M3'],['對，因為公司有 NAT',0,'M11']],{alt:'k7c',explain:'port 只是門牌；內容要靠能讀第 7 層的設備檢查。'}),
+k7b:C('有人在咖啡廳同一個 Wi-Fi 冒充路由器（第 2 層的手法）。網站機房前的 WAF 擋得到嗎？','K7',[['擋不到，WAF 在網站那端讀第 7 層，看不到你區網裡的第 2 層冒充',1],['擋得到，WAF 是最高級的防火牆',0,'M3'],['擋得到，因為上層會保護下層',0,'M16']],{explain:'控制措施要和攻擊在同一個地方、同一層才看得到。'}),
+k7c:C('防火牆只開 port 25 給郵件伺服器。一封釣魚信的內文藏了惡意連結，這個防火牆擋得到嗎？','K7',[['擋不到，惡意在郵件內容（第 7 層），要靠郵件過濾',1],['擋得到，因為只開了 25',0,'M7'],['擋得到，防火牆會掃描信件內容',0,'M3'],['擋得到，下層會保護上層',0,'M16']],{explain:'只看 IP 與 port 的防火牆不讀內容。'}),
+c1:Y('情境：網路線被老鼠咬斷，整層樓斷線。問題出在哪一層？','K3',1,{},{explain:'線材是第 1 層。'}),
+c2:Y('情境：兩台電腦接在同一台交換器卻無法互通，工程師發現它們被分到不同 VLAN。問題在哪一層？','K4',2,{3:'M2'},{explain:'VLAN 是第 2 層。'}),
+c3:C('情境：同事說「網站有 HTTPS 和防火牆，資料在第 4 層被保護了，所以 SQL Injection 不用擔心」。最好的回應？','K7',[['HTTPS 加密傳輸，但不檢查內容是否惡意；SQL Injection 要靠 WAF 與程式輸入驗證',1],['同意，加密後攻擊就送不進來',0,'M5'],['同意，防火牆會擋',0,'M3']],{explain:'加密保護的是「傳送途中不被偷看」，不是「內容不是攻擊」。'}),
+c4:C('情境：主管問「資料從網頁程式往下送出時，在 TCP 那一層會變成什麼？」','K5',[['segment',1],['packet',0,'M4'],['frame',0,'M4']],{explain:'加上 TCP 標頭後叫 segment。'}),
+q1:C('公司把網路線換成光纖，網頁程式為什麼一行都不用改？','K1',[['分層讓實體層的改變不影響應用層',1],['光纖會自動轉換 HTTP',0,'M16'],['防火牆會幫忙處理',0,'M3'],['網頁本來就不經過網路',0,'M16']]),
+q2:C('OSI 第 6 層是？','K2',[['表現層',1],['資料鏈結層',0,'M1'],['應用層',0],['會談層',0]]),
+q3:C('「跨網段決定走哪條路」是第幾層的工作？','K3',[['第 3 層',1],['第 2 層',0,'M2'],['第 4 層',0],['第 7 層',0]]),
+q4:C('ICMP（ping）在哪一層？','K4',[['第 3 層',1],['第 2 層',0,'M2'],['第 4 層',0],['第 7 層',0]]),
+q5:C('第 2 層的資料單位叫什麼？','K5',[['frame',1],['packet',0,'M4'],['segment',0,'M4'],['bits',0]]),
+q6:C('TCP/IP 的網路存取層對應 OSI 哪幾層？','K6',[['第 1–2 層',1],['只有第 1 層',0,'M15'],['第 2–3 層',0,'M2'],['第 1–3 層',0]]),
+q7:C('WAF 最可能偵測到哪一個？','K7',[['網頁請求參數裡的惡意語法',1],['同一區網內的 ARP 冒充',0,'M3'],['光纖被剪斷',0,'M3'],['大量半開的 TCP 連線',0,'M3']]),
+x1:C('應用題：你在咖啡廳 Wi-Fi 打開 http:// 開頭（沒有 s）的登入頁。同桌的人說「別擔心，店家有防火牆」。哪個說法最正確？','X',[['店家防火牆看 IP 與 port，擋不住同一個 Wi-Fi 裡有人讀你的明文；應改用 HTTPS 或 VPN',1],['防火牆會把所有流量加密',0,'M3'],['改用 UDP 就不會被看到',0,'M5'],['店家的 NAT 會把資料藏起來',0,'M11']]),
+x2:C('應用題：醫院把舊網路線全換成新線材，資訊長宣布「這下 SQL Injection 也一併解決了」。哪個評語正確？','X',[['線材在第 1 層，SQL Injection 在第 7 層內容，換線不影響它',1],['對，新線材會過濾惡意資料',0,'M3'],['對，下層變好會保護上層',0,'M16'],['不一定，要看新線材有沒有加密',0,'M16']]),
+// day 2
+d2p1:C('視訊通話為什麼常用 UDP？','K8',[['即時比偶爾掉一點資料重要',1],['UDP 比較安全',0,'M5'],['UDP 會自動重傳',0,'M5'],['TCP 不能傳影像',0]]),
+d2p2:C('SYN Flood 利用的是什麼？','K9',[['大量送 SYN 卻不回 ACK，塞滿半開連線',1],['傳超大檔案塞爆頻寬',0,'M6'],['完成交握後狂傳資料',0,'M6'],['偽造 DNS 回應',0]]),
+d2p3:C('公司要淘汰 Telnet，該換成什麼？','K10',[['SSH，port 22',1],['SFTP，port 21',0,'M17'],['Telnet 改到 port 2323',0,'M7'],['HTTPS，port 443',0]]),
+r2k2:C('複習：由下往上數，第 5 層是？','K2',[['會談層',1],['網路層',0,'M1'],['表現層',0],['傳輸層',0]],{explain:'1 實、2 鏈、3 網、4 傳、5 會。'}),
+r2k4:Y('複習：路由器看 IP 位址決定路線，它在哪一層？','K4',3,{2:'M2'},{explain:'看 IP 的是第 3 層。'}),
+r2k7:C('複習：攻擊藏在網頁表單送出的內容裡。哪個設備最可能看到它？','K7',[['WAF，因為它讀 HTTP 內容（第 7 層）',1],['交換器，因為所有資料都經過它',0,'M3'],['只看 IP 與 port 的防火牆',0,'M3'],['路由器，因為它決定路線',0,'M2']],{explain:'看得到內容的設備，才看得到藏在內容裡的攻擊。'}),
+d2k8a:C('線上遊戲的角色位置每秒更新很多次，晚到的資料不如不要。比較適合用？','K8',[['UDP',1],['TCP，因為比較安全',0,'M5'],['TCP，因為比較快',0]],{alt:'d2k8c',explain:'即時資料寧可丟掉，也不要等重傳。'}),
+d2k8b:C('寄一封有附件的 Email，一個位元都不能錯。比較適合用？','K8',[['TCP',1],['UDP，因為比較快',0],['UDP，因為比較安全',0,'M5']],{explain:'要完整無誤就用會確認、會重傳的 TCP。'}),
+d2k8c:C('同事說：「我們把網路電話改用 TCP，這樣通話內容就加密了。」這說法對嗎？','K8',[['不對，TCP 只保證送達，不會加密；加密要另外用加密協定',1],['對，TCP 會自動加密',0,'M5'],['對，只是通話會變慢一點',0,'M5']],{explain:'TCP 管「送到」，不管「保密」。'}),
+d2k8d:C('下面哪一個通常用 UDP？','K8',[['DNS 查詢',1],['瀏覽網頁（HTTP）',0],['寄信（SMTP）',0],['SSH 遠端登入',0]],{explain:'DNS 查詢又小又要快，所以預設走 UDP 53。'}),
+d2k9o:{type:'seq',k:'K9',q:'排排看：TCP 三向交握的順序是？依序點出三個步驟。',steps:[['SYN','用戶端：我想連線'],['SYN-ACK','伺服器：好，我也準備好了'],['ACK','用戶端：收到，開始傳']],alt:'d2k9a'},
+d2k9a:C('三向交握的第二步，伺服器回的是？','K9',[['SYN-ACK',1],['ACK',0],['FIN',0],['RST',0]],{alt:'d2k9b',explain:'敲門（SYN）、應門（SYN-ACK）、進門（ACK）。'}),
+d2k9b:C('要好好結束一條 TCP 連線，送的是？','K9',[['FIN',1],['RST',0],['SYN',0],['ACK',0]],{explain:'FIN 是好好說再見，RST 是直接掛電話。'}),
+d2k9c:C('網站突然連不進去，伺服器上一大堆連線都停在「等最後一個 ACK」。最可能是？','K9',[['SYN Flood',1],['使用者太多，正常尖峰',0,'M6'],['有人在傳超大檔案',0,'M6'],['DNS 被汙染',0]],{explain:'一堆半開連線，就是只敲門不進門。'}),
+d2k10a:C('公司要淘汰 FTP 傳檔，哪個是加密的替代？','K10',[['SFTP（走 SSH，port 22）',1],['把 FTP 改到 port 443',0,'M7'],['TFTP（port 69）',0],['Telnet',0]],{alt:'d2k10d',explain:'FTP 的加密版是 SFTP 或 FTPS，換 port 不會變加密。'}),
+d2k10b:C('稽核發現網站還開著 port 80。最合適的處理是？','K10',[['改用 HTTPS（443），並把 80 導向 443',1],['把網站改到 port 8080',0,'M7'],['改用 UDP 傳網頁',0,'M5'],['關掉防火牆的紀錄',0]],{explain:'80 是明文 HTTP，換成 HTTPS 才有加密。'}),
+d2k10c:C('SFTP 和 FTPS 的差別是？','K10',[['SFTP 走 SSH（22）；FTPS 是 FTP 加上 TLS（989/990）',1],['兩個是同一種東西，只是寫法不同',0,'M17'],['SFTP 比較舊，沒有加密',0,'M17']],{explain:'SFTP 搭 SSH 的便車，FTPS 是 FTP 穿上 TLS。'}),
+d2k10d:C('收信用的 IMAP（143）要加密，應該改成？','K10',[['IMAPS，port 993',1],['IMAP 改到 port 1430',0,'M7'],['POP3，port 110',0],['SMTP，port 25',0]],{explain:'加密版多一個 S，port 也換成 993。'}),
+d2c1:Y('情境：TCP 和 UDP 住在 OSI 哪一層？','K4',4,{3:'M2'},{explain:'兩個都在第 4 層傳輸層。'}),
+d2c2:C('情境：直播平台畫面偶爾馬賽克一下，但幾乎不延遲。它最可能用？','K8',[['UDP',1],['TCP，因為 TCP 才會掉畫面',0],['TCP，因為比較安全',0,'M5']],{explain:'偶爾掉資料、但不等待重傳，是 UDP 的特徵。'}),
+d2c3:C('情境：只看 IP 與 port 的防火牆，看得到 SYN Flood 嗎？','K7',[['看得到，SYN 和連線狀態在第 4 層，防火牆可以限制',1],['看不到，那是第 7 層的內容',0,'M3'],['看不到，一定要 WAF 才行',0,'M3']],{explain:'SYN Flood 在第 4 層，剛好是這種防火牆看得懂的範圍。'}),
+d2c4:C('情境：新同事用 Telnet 管理交換器，你會建議？','K10',[['改用 SSH（22），Telnet 的帳密是明文',1],['把 Telnet 改到 port 2323，比較不會被掃到',0,'M7'],['沒關係，公司有防火牆',0,'M3']],{explain:'明文協定換 port 還是明文。'}),
+d2c5:C('情境：日誌顯示同一來源送了 4,000 個 SYN，只回 12 個 ACK。這是哪一層的攻擊？','K9',[['第 4 層傳輸層',1],['第 7 層應用層',0,'M3'],['第 2 層資料鏈結層',0,'M2']],{explain:'SYN、ACK 是 TCP 的旗標，TCP 在第 4 層。'}),
+d2q1:C('下載韌體更新檔，一個位元都不能錯。應該用？','K8',[['TCP',1],['UDP，因為比較安全',0,'M5'],['UDP，因為比較快',0],['兩個都一樣',0]]),
+d2q2:C('伺服器記錄到 4,000 個 SYN、只有 12 個 ACK，最可能是？','K9',[['SYN Flood',1],['很多正常使用者同時上線',0,'M6'],['有人在下載大檔案',0,'M6'],['DNS 被汙染',0]]),
+d2q3:C('要取代 FTP 傳檔，應該用？','K10',[['SFTP（22）或 FTPS（989/990）',1],['FTP 改走 port 443',0,'M7'],['SFTP 和 FTPS 是同一種，都用 21',0,'M17'],['TFTP（69）',0]]),
+d2q4:C('LDAP（389）的加密版本用哪個 port？','K10',[['636',1],['把 389 改成 3890',0,'M7'],['443',0],['22',0]]),
+d2x3:C('應用題：網站從早上 10:01 開始變得超慢。日誌顯示單一來源送出 4,000 個 SYN、只回 12 個 ACK。哪個判斷最完整？','X',[['SYN Flood，第 4 層；可以啟用 SYN cookies 或請上游過濾',1],['正常尖峰流量，多開幾台伺服器就好',0,'M6'],['ARP 欺騙，第 2 層',0,'M2'],['DNS 汙染，啟用 DNSSEC',0]]),
+d2x5:C('應用題：你在家用 Wi-Fi 遠端登入公司伺服器。IT 說：「我們用 Telnet，但改到 port 8023，所以很安全。」哪個回應正確？','X',[['換 port 不會加密，帳密仍是明文；應該改用 SSH',1],['對，攻擊者找不到 8023',0,'M7'],['對，TCP 會保證安全',0,'M5'],['只要家裡有防火牆就沒問題',0,'M3']])};
+const PORTS=[['p20','20/21','FTP'],['p22','22','SSH'],['p23','23','Telnet'],['p25','25','SMTP'],['p53','53','DNS'],['p80','80','HTTP'],['p110','110','POP3'],['p143','143','IMAP'],['p161','161/162','SNMP'],['p443','443','HTTPS'],['p445','445','SMB'],['p3389','3389','RDP']];
+const MC={};PORTS.forEach(([id,port,name],i)=>{const others=PORTS.filter(x=>x[0]!==id);const pick=f=>[0,3,7].map(j=>others[(i*5+j)%others.length][f]);
+if(i%2===0)MC[id]={q:`port ${port} 是哪個協定？`,a:name,opts:[name,...pick(2)]};else MC[id]={q:`${name} 用哪個 port？`,a:port,opts:[port,...pick(1)]}});
+const DAYS={
+1:{title:'第一堂課：網路為什麼分七層',sub:'OSI 與 TCP/IP 分層',hero:'嗨，我是<b>包包</b>，一個小封包！今天陪你上第一堂網路課。我會從你的電腦出發，一層一層被打包、送上網路，你跟著我看懂每一層在做什麼。',ks:['K1','K2','K3','K4','K5','K6','K7'],PRE:['p1','p2','p3','p4','p5','p6','p7'],LESSON:['@K1','k1a','@K2','k2o','k2a','@K3','k3a','k3b','k3c','@K4','k4a','k4b','k4c','k4d','k4e','k4f','@K5','k5a','@K6','k6a','@K7','k7a','k7b'],MIX:['c1','k4g','c3','k3d','c4','k6b','c2','k7c'],POST:['q1','q2','q3','q4','q5','q6','q7','x1','x2'],next:'TCP、UDP 與常見 port',nextKs:['K2','K4','K7']},
+2:{title:'第二堂課：TCP、UDP 與常見 port',sub:'TCP、UDP、三向交握與加密替代',hero:'今天我要寄一封<b>掛號信</b>！寄之前得先跟對方敲門打招呼，順便認識一些會把你的密碼唸出來的老協定。',ks:['K8','K9','K10'],PRE:['d2p1','d2p2','d2p3'],REV:{base:['r2k2','r2k4','r2k7'],fix:{K1:'k1b',K3:'k3d',K5:'k5b',K6:'k6b'},cards:PORTS.map(x=>x[0])},LESSON:['@K8','d2k8a','d2k8b','d2k8d','@K9','d2k9o','d2k9a','d2k9c','@K10','d2k10a','d2k10b','d2k10c'],MIX:['d2c1','d2c2','d2k9b','d2c3','d2c4','d2k8c','d2c5','d2k10d'],POST:['d2q1','d2q2','d2q3','d2q4','d2x3','d2x5'],next:'IP、子網與 NAT',nextKs:['K3','K5','K8','K9']}};
+// ===== day 3：IP、子網與 NAT =====
+Object.assign(KC,{K11:'IP 位址與 CIDR',K12:'算可用位址',K13:'私有、APIPA 與本機位址',K14:'NAT 與 PAT'});
+Object.assign(M,{
+M8:['算位址忘了扣 2','2 的 n 次方算出來就直接當答案，很順手。','每個網段的第一個位址是「網路位址」（代表整段），最後一個是「廣播位址」（喊給整段聽），都不能給電腦用，所以要減 2。','頭尾不能住人：2 的 n 次方再減 2。'],
+M9:['以為斜線數字越大，網段越大','數字大聽起來就是比較多。','斜線後面是「網路佔幾位」，網路佔越多，留給主機的位元越少：/24 有 254 個，/28 只剩 14 個。','斜線越大，房間越少。'],
+M10:['以為 172 開頭都是私有','記成「10、172、192.168 都是私有」，少了範圍。','私有的只有 172.16.0.0 到 172.31.255.255（172.16/12）。172.32 以上就是公有位址。','172 只有 16 到 31 是自己人。'],
+M12:['把 169.254 當成正常位址','它長得跟一般 IP 一樣，看不出異狀。','169.254.x.x 是 APIPA：電腦向 DHCP 要位址沒人回應，只好自己取一個，通常只能跟同網段裡同樣狀況的電腦講話，上不了網。','看到 169.254，先查 DHCP。'],
+M13:['以為私有 IP 就是安全','私有位址從網際網路連不進來，感覺像被保護。','私有 IP 只代表「網際網路上不能直接路由」。同一個區網的人、或內部電腦主動連出去帶回的惡意程式，都不受影響。','私有不等於安全。'],
+M18:['以為斜線數字是電腦數量','「/24」看起來像「24 台」。','/24 是「32 個位元裡，前 24 個是網路部分」，跟有幾台電腦無關；可用主機數要另外算。','斜線數的是位元，不是電腦。']});
+Object.assign(CARDS,{
+K11:['IP 位址：網路上的住址','<b>IPv4 位址</b>像住址，寫成四段 0–255 的數字，例如 <span class="lat">192.168.1.10</span>。每段 8 個位元，一共 <b>32 位元</b>。<ul><li>前面一部分是<b>網路部分</b>：哪一條街。</li><li>後面一部分是<b>主機部分</b>：這條街上的哪一號。</li></ul>切在哪裡，由<b>子網遮罩</b>決定。CIDR 寫法直接用斜線：<b>/24</b> 代表前 24 位元是網路，剩下 8 位元給主機，等於遮罩 <span class="lat">255.255.255.0</span>（每個 255 就是 8 個 1）。','<b>IPv6</b> 是新版位址，<b>128 位元</b>，用 16 進位寫，例如 <span class="lat">2001:db8::1</span>。考試只要知道它位址多到用不完，而且設計時就把 IPsec 納入。'],
+K12:['算一個網段能放幾台電腦','三步驟：<ol><li>主機位元 = 32 − 斜線數字</li><li>2 的「主機位元」次方</li><li>再<b>減 2</b>：第一個位址是網路位址（代表整段），最後一個是廣播位址（喊給整段聽），都不能給電腦用。</li></ol><div class="scroll"><table class="res"><thead><tr><th>CIDR</th><th>遮罩最後一段</th><th>可用</th></tr></thead><tbody><tr><td>/24</td><td>0</td><td>254</td></tr><tr><td>/25</td><td>128</td><td>126</td></tr><tr><td>/26</td><td>192</td><td>62</td></tr><tr><td>/27</td><td>224</td><td>30</td></tr><tr><td>/28</td><td>240</td><td>14</td></tr><tr><td>/30</td><td>252</td><td>2</td></tr></tbody></table></div>','範例：<span class="lat">192.168.10.0/26</span>。32 − 26 = 6，2⁶ = 64，64 − 2 = <b>62</b>。網路位址 .0，可用 .1 到 .62，廣播 .63。<br>斜線每加 1，可用位址大約砍一半。'],
+K13:['幾種特別的位址','<ul><li><b>私有 IP</b>（RFC 1918）只在家裡或公司內部用，網際網路上不能直接路由：<br><span class="lat">10.0.0.0/8</span>、<span class="lat">172.16.0.0/12</span>（172.16 到 172.31）、<span class="lat">192.168.0.0/16</span>。</li><li><b>169.254.x.x</b>（APIPA）：電腦向 DHCP 要位址卻沒人回應，只好自己取一個。看到它就代表<b>沒拿到 DHCP</b>。</li><li><b>127.0.0.1</b>：迴路位址，指「自己這台電腦」。</li></ul>','考試很愛問：私有 IP 只是不能在網際網路上直接走，<b>不代表安全</b>。'],
+K14:['NAT：公司總機','公司裡每個人有自己的分機號碼，外面的人只看得到總機號碼。<b>NAT</b>（Network Address Translation）就是這個總機：把很多內部的私有 IP，換成一個公有 IP 出去上網。<ul><li><b>PAT</b>（Port Address Translation）是最常見的 NAT：大家共用<b>同一個</b>公有 IP，用不同的 <b>port 號</b>分辨哪條連線是誰的。家裡的路由器就是這樣做。</li></ul>','重要：NAT 有「把內部位址藏起來」的效果，但它<b>不是防火牆</b>，不會判斷流量該不該放行。']});
+Object.assign(MN,{K11:'斜線數的是網路位元：/24 = 前 24 位元是街名，後 8 位元是門牌。（Slash = network bits）',K12:'32 減斜線，2 的次方，頭尾不能住人再減 2。',K13:'私有三兄弟「十、一七二（16 到 31）、一九二點一六八」；169.254 是「叫 DHCP 沒人理」；127 是自己。',K14:'NAT 換地址，PAT 換地址再加 port；藏起地址不等於檢查包裹。'});
+Object.assign(I,{
+d3p1:C('在 192.168.1.10/24 裡，「/24」代表什麼？','K11',[['前 24 個位元是網路部分',1],['這個網段有 24 台電腦',0,'M18'],['這是第 24 號子網',0],['子網遮罩是 255.255.255.24',0]]),
+d3p2:C('/26 的網段有幾個可以給電腦用的位址？','K12',[['62',1],['64',0,'M8'],['26',0,'M18'],['126',0,'M9']]),
+d3p3:C('電腦的 IP 變成 169.254.33.7，最可能是什麼狀況？','K13',[['沒拿到 DHCP 分配的位址',1],['這是正常的私有 IP',0,'M12'],['電腦被入侵了',0],['電腦改用 IPv6 了',0]]),
+d3p4:C('家裡五台裝置共用一個公有 IP 上網，靠的是什麼？','K14',[['NAT／PAT',1],['DNS',0],['防火牆',0,'M11'],['ARP',0]]),
+r3k8:C('複習：直播串流寧可畫面偶爾糊一下也不要延遲，通常用？','K8',[['UDP',1],['TCP，因為比較安全',0,'M5'],['TCP，因為會重傳比較快',0],['兩個都不行',0]],{explain:'UDP 不等重傳，適合即時內容。'}),
+r3k9o:{type:'seq',k:'K9',q:'複習：依序點出 TCP 三向交握的三個步驟。',steps:[['SYN','用戶端：我想連線'],['SYN-ACK','伺服器：好，我也準備好了'],['ACK','用戶端：收到，開始傳']]},
+r3k10:C('複習：Telnet（23）應該換成什麼？','K10',[['SSH（22）',1],['把 Telnet 改到 port 8023',0,'M7'],['FTPS（990）',0,'M17'],['HTTP（80）',0]],{explain:'Telnet 是明文，換成 SSH 才有加密。'}),
+d3k11a:C('IPv4 位址一共有幾個位元？','K11',[['32',1],['4',0],['128',0],['255',0]],{alt:'d3k11c',explain:'四段、每段 8 位元，共 32 位元。128 位元是 IPv6。'}),
+d3k11b:C('10.5.0.0/16 裡，網路部分佔幾個位元？','K11',[['16',1],['16 台電腦',0,'M18'],['8',0],['24',0]],{explain:'斜線後面的數字就是網路部分的位元數。'}),
+d3k11c:C('子網遮罩 255.255.255.0 換成 CIDR 寫法是？','K11',[['/24',1],['/0',0],['/255',0],['/8',0]],{explain:'三個 255，每個 8 個 1，共 24 個 1。'}),
+d3k11d:C('下面哪一個是 IPv6 位址？','K11',[['2001:db8::1',1],['192.168.1.256',0],['10.0.0.0/8',0],['255.255.255.0',0]],{explain:'IPv6 用 16 進位和冒號，共 128 位元。'}),
+d3k12a:C('/24 有幾個可用的主機位址？','K12',[['254',1],['256',0,'M8'],['24',0,'M18'],['255',0,'M8']],{alt:'d3k12b',explain:'32 − 24 = 8，2⁸ = 256，扣掉網路與廣播位址剩 254。'}),
+d3k12b:C('/28 的主機位元和可用位址是？','K12',[['4 個位元，14 個位址',1],['4 個位元，16 個位址',0,'M8'],['28 個位元，比 /24 多',0,'M9'],['28 台電腦',0,'M18']],{explain:'32 − 28 = 4，2⁴ = 16，再減 2 = 14。'}),
+d3k12c:C('分店只有 25 台電腦，最省位址又夠用的是？','K12',[['/27（30 個）',1],['/28（14 個）',0,'M9'],['/24（254 個）',0],['/30（2 個）',0,'M9']],{explain:'/28 只有 14 個不夠；/27 有 30 個剛好夠，又不浪費。'}),
+d3k12d:C('192.168.10.0/26 的廣播位址是？','K12',[['192.168.10.63',1],['192.168.10.64',0,'M8'],['192.168.10.62',0],['192.168.10.255',0]],{explain:'/26 一段 64 個位址：.0 是網路，.1–.62 可用，.63 是廣播。.62 是最後一個可用位址。'}),
+d3k13a:C('下面哪一個是私有 IP？','K13',[['172.20.5.5',1],['172.32.1.1',0,'M10'],['8.8.8.8',0],['193.168.1.1',0]],{alt:'d3k13b',explain:'172.16 到 172.31 是私有；172.20 落在裡面。'}),
+d3k13b:C('127.0.0.1 指的是？','K13',[['自己這台電腦',1],['家裡的路由器',0],['公司的 DNS 伺服器',0],['私有網段的第一台電腦',0]],{explain:'127.0.0.1 是迴路位址，連到自己。'}),
+d3k13c:C('同事說：「我們內網用 10.x.x.x 私有 IP，所以很安全，不用防火牆。」這說法對嗎？','K13',[['不對，私有 IP 只是不能在網際網路上直接路由，不會檢查流量',1],['對，私有 IP 外面連不進來',0,'M13'],['對，只要再加 NAT 就萬無一失',0,'M11'],['對，10 開頭的位址會自動加密',0,'M5']],{explain:'位址的種類和流量檢查是兩回事。'}),
+d3k14a:C('NAT 在做什麼？','K14',[['把內部的私有 IP 換成公有 IP 出去上網',1],['檢查流量、擋下惡意連線',0,'M11'],['把網址轉成 IP',0],['把資料加密',0,'M5']],{alt:'d3k14b',explain:'NAT 只做位址轉換。'}),
+d3k14b:C('公司 200 台電腦共用一個公有 IP，路由器怎麼知道回來的資料要給誰？','K14',[['用不同的 port 號分辨每條連線（PAT）',1],['用 MAC 位址跨網際網路送回來',0,'M2'],['200 台電腦輪流上網',0],['靠 DNS 記住',0]],{explain:'PAT 在轉換表記下「哪個 port 對應哪台電腦」。'}),
+d3k14c:C('主管說：「有 NAT，外面看不到內部 IP，防火牆可以拆了。」最好的回應？','K14',[['不行，NAT 只換地址，不判斷流量該不該放行',1],['可以，NAT 就是防火牆',0,'M11'],['可以，私有 IP 本來就安全',0,'M13'],['不行，因為 NAT 會讓網路變慢',0]],{explain:'藏起地址不等於檢查包裹。'}),
+d3c1:C('情境：新同事的電腦拿到 169.254.10.20，連不上任何網站。先查什麼？','K13',[['DHCP 伺服器或網路連線，電腦沒拿到位址',1],['網站壞了，因為這是正常的私有 IP',0,'M12'],['把防火牆關掉',0],['把 IP 改成 /30',0,'M18']],{explain:'169.254 是 APIPA，代表 DHCP 沒回應。'}),
+d3c2:C('情境：兩台路由器之間用一條線直接相連，常用 /30，因為它剛好有幾個可用位址？','K12',[['2',1],['4',0,'M8'],['30',0,'M18'],['0',0]],{explain:'32 − 30 = 2，2² = 4，減 2 剩 2 個，一台路由器一個。'}),
+d3c3:C('情境：192.168.1.0/27 的可用位址範圍是？','K12',[['.1 到 .30',1],['.0 到 .31',0,'M8'],['.1 到 .32',0],['.1 到 .27',0,'M18']],{explain:'/27 一段 32 個：.0 網路、.1–.30 可用、.31 廣播。'}),
+d3c4:Y('情境：NAT 改寫的是 IP 位址。IP 位址屬於哪一層？','K4',3,{2:'M2'},{explain:'IP 在第 3 層；PAT 另外還改第 4 層的 port。'}),
+d3c5:C('情境：老闆問「/25 和 /26 哪個能放比較多電腦？」','K12',[['/25（126 台）',1],['/26，數字比較大',0,'M9'],['一樣多',0],['/26，因為多一個子網',0,'M9']],{explain:'斜線越大，主機位元越少。'}),
+d3q1:C('/16 代表什麼？','K11',[['前 16 個位元是網路部分',1],['這個網段有 16 台電腦',0,'M18'],['遮罩是 255.255.255.16',0],['有 16 個子網',0]]),
+d3q2:C('/27 有幾個可用位址？','K12',[['30',1],['32',0,'M8'],['27',0,'M18'],['62',0,'M9']]),
+d3q3:C('下面哪一個「不是」私有 IP？','K13',[['172.40.1.1',1],['172.31.0.9',0,'M10'],['10.200.1.1',0],['192.168.50.5',0]]),
+d3q4:C('PAT 和一般 NAT 最大的差別？','K14',[['PAT 用 port 號，讓很多裝置共用同一個公有 IP',1],['PAT 會把資料加密',0,'M5'],['PAT 會擋惡意流量',0,'M11'],['沒有差別，只是名字不同',0]]),
+d3x1:C('應用題：咖啡店老闆說：「收銀機用 192.168.1.20，是私有 IP，網路上找不到，所以不用更新，也不用防火牆。」哪個評語最正確？','X',[['私有 IP 加 NAT 只是藏住位址；同一個 Wi-Fi 的人，或收銀機主動連出去時帶回的惡意程式都擋不住，仍然要更新和防火牆',1],['對，私有 IP 從外面連不進來',0,'M13'],['對，店裡的路由器有 NAT，就等於有防火牆',0,'M11'],['不對，應該把收銀機改成 169.254 的位址',0,'M12']]),
+d3x2:C('應用題：新分公司要放 50 台電腦和 6 台印表機，IT 想切一個夠用又不浪費的子網。最合適的是？','X',[['/26（62 個可用）',1],['/27（30 個可用）',0,'M9'],['/24（254 個可用，最保險）',0],['/56，因為有 56 台裝置',0,'M18']])});
+Object.assign(MC,{
+p67:{q:'DHCP 用哪個 port？',a:'67/68',opts:['67/68','53','123','161/162']},
+p123:{q:'port 123 是哪個協定？',a:'NTP',opts:['NTP','SNMP','DNS','LDAP']},
+p389:{q:'LDAP 用哪個 port？',a:'389',opts:['389','636','443','143']},
+p636:{q:'port 636 是哪個協定？',a:'LDAPS',opts:['LDAPS','LDAP','IMAPS','HTTPS']},
+p993:{q:'IMAP 的加密版 IMAPS 用哪個 port？',a:'993',opts:['993','995','143','443']},
+p995:{q:'port 995 是哪個協定？',a:'POP3S',opts:['POP3S','IMAPS','POP3','SMTP']},
+s24:{q:'/24 有幾個可用位址？',a:'254',opts:['254','256','24','126']},
+s26:{q:'/26 有幾個可用位址？',a:'62',opts:['62','64','126','30']},
+s27:{q:'/27 有幾個可用位址？',a:'30',opts:['30','32','14','62']},
+s28:{q:'/28 有幾個可用位址？',a:'14',opts:['14','16','30','6']},
+s30:{q:'/30 有幾個可用位址？',a:'2',opts:['2','4','0','6']},
+r1918:{q:'哪一段是私有 IP？',a:'172.16.0.0/12',opts:['172.16.0.0/12','172.32.0.0/12','169.254.0.0/16','8.8.0.0/16']},
+apipa:{q:'169.254.x.x 代表什麼？',a:'沒拿到 DHCP',opts:['沒拿到 DHCP','本機迴路','公有 IP','IPv6']}});
+DAYS[3]={title:'第三堂課：IP 位址、子網與 NAT',sub:'IP 位址、子網、NAT',hero:'今天我要寄信到外面的世界！在家裡我用的是「分機號碼」（私有 IP），一出門就得換成公司總機號碼（公有 IP）。我們來搞懂地址怎麼切、怎麼換。',ks:['K11','K12','K13','K14'],
+PRE:['d3p1','d3p2','d3p3','d3p4'],REV:{base:['r3k8','r3k9o','r3k10'],fix:{K8:'d2k8c',K9:'d2k9c',K10:'d2k10c',K7:'k7c'},cards:['p67','p123','p389','p636','p993','p995']},
+LESSON:['@K11','d3k11a','d3k11b','d3k11c','@K12','d3k12a','d3k12b','d3k12c','@K13','d3k13a','d3k13b','@K14','d3k14a','d3k14b'],
+MIX:['d3c1','d3c2','d3k11d','d3c3','d3k13c','d3c4','d3c5','d3k14c','d3k12d'],
+POST:['d3q1','d3q2','d3q3','d3q4','d3x1','d3x2'],next:'DNS、DHCP、ARP',nextKs:['K12','K13','K14','K10']};
+
+const SOON=[[4, "第四堂課：DNS、DHCP、ARP"], [5, "第五堂課：第 1 週總複習"], [6, "第 2 週：資安總論（1/5）"]];
+const PHN={pre:'課前小測',rev:'複習',lesson:'上課',mix:'綜合練習',post:'隨堂測驗',done:'課後回顧'};
+const KEY='baobao-course-v1',OLD='netdesk-day1-v1';
+const fresh=()=>({phase:'intro',queue:[],i:0,log:[],seen:{},kstreak:{},start:Date.now(),focus:[]});
+let G={cur:null,days:{},mc:{},mine:{}},S=fresh(),D=null;
+const save=()=>{try{if(G.cur)G.days[G.cur]=S;localStorage.setItem(KEY,JSON.stringify(G))}catch(e){}};
+function loadG(){try{const v=localStorage.getItem(KEY);if(v)return JSON.parse(v);const o=localStorage.getItem(OLD);if(o){const s=JSON.parse(o);return{cur:null,days:{1:s},mc:{},mine:s.mine||{}}}}catch(e){}return null}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const dueCards=()=>Object.keys(G.mc).filter(id=>MC[id]&&G.mc[id].due<=today());
+const mine=k=>(G.mine||{})[k];
+let cur=null,sel=null,t0=0,orderState=null,fbT=0;
+function phases(){return D?['pre',...(D.REV?['rev']:[]),'lesson','mix','post','done']:[]}
+function steps(){if(!D||G.cur==='mc'){$('steps').innerHTML='';return}const ps=phases();const idx=ps.indexOf(S.phase);$('steps').innerHTML=ps.map((p,i)=>`<span class="${i===idx?'on':i<idx?'done':''}">${PHN[p]}</span>`).join('')}
+function kState(k){const l=S.log.filter(r=>r.k===k&&(r.ph==='lesson'||r.ph==='mix'));if(!l.length)return['','還沒學'];const last2=l.slice(-2);const good=last2.length===2&&last2.every(r=>r.ok&&r.conf>0);return good?['hold','快記住了']:['learn','練習中']}
+function side(){const a=document.querySelector('aside');if(!D||G.cur==='mc'){a.hidden=true;return}a.hidden=false;$('sideh').textContent=`今天的 ${D.ks.length} 個重點`;$('map').innerHTML=D.ks.map(k=>{const[c,t]=kState(k);return`<div class="kn ${c}"><span class="id">${k}</span><span class="nm">${KC[k]}</span><span class="st">${t}</span></div>`}).join('');
+const tot=D.PRE.length+D.LESSON.length+D.MIX.length+D.POST.length+(D.REV?6:0);const done=S.log.length+Object.keys(S.seen).filter(x=>x[0]==='@').length;const p=S.phase==='done'?100:Math.min(99,Math.round(done/tot*100));$('prog').style.width=p+'%';$('progt').textContent=S.phase==='intro'?'還沒開始':S.phase==='done'?'今天的課上完了！':'今天進度約 '+p+'%'}
+function hdr(){$('h1').textContent=G.cur&&G.cur!=='mc'?`跟著包包學網路 · 第 ${G.cur} 天`:'跟著包包學網路';$('sub').textContent=G.cur==='mc'?'記憶卡：今天到期的卡片':D?`Security+ 第 ${D.wk||1} 週：${D.sub}。約 25–30 分鐘。`:'Security+ 前 4 週：從網路基礎到攻擊與緩解'}
+function render(){D=G.cur&&G.cur!=='mc'?DAYS[G.cur]:null;hdr();steps();side();save();$('hm').innerHTML=px(S.phase==='done'?'happy':'calm',64);try{window.scrollTo(0,0)}catch(e){}const m=$('main');
+if(!G.cur)return home(m);if(G.cur==='mc')return mcRun(m);
+if(S.phase==='intro')return intro(m);if(S.phase==='done')return results(m);
+if(S.i>=S.queue.length)return nextPhase();
+const id=S.queue[S.i];if(id[0]==='@')return card(m,id.slice(1));if(id.startsWith('mc:'))return memCard(m,id.slice(3));cur=I[id];cur.id=id;sel=null;t0=Date.now();
+if(cur.type==='order')return order(m);if(cur.type==='seq')return seq(m);ticket(m)}
+function home(m){const st=d=>{const s=G.days[d];return !s||s.phase==='intro'?'還沒開始':s.phase==='done'?'已上完':'上到一半'};const due=dueCards().length;
+m.innerHTML=`<div class="ticket card"><span class="tag">課程表</span><h2>選一堂課</h2><div class="hero">${px('happy',80,'bob')}<p>每天一堂，照順序上最好。後面的課會讀前面的作答紀錄，自動安排要複習什麼。</p></div><div class="days">${Object.keys(DAYS).map(d=>`<button class="dayb" data-d="${d}"><span class="dn lat">${d}</span><span><b>${esc(DAYS[d].title)}</b><span class="small">${st(d)}</span></span></button>`).join('')}${SOON.map(([d,t])=>`<div class="dayb off"><span class="dn lat">${d}</span><span><b>${esc(t)}</b><span class="small">準備中</span></span></div>`).join('')}</div>
+<div class="mcbox"><div><b>記憶卡</b><p class="small">${due?`今天有 ${due} 張到期，大約 ${Math.max(1,Math.round(due/3))} 分鐘。`:Object.keys(G.mc).length?'今天沒有到期的卡，明天再來。':'第 2 天的課會開始發 port 號記憶卡。'}</p></div><button class="go" id="mcgo" ${due?'':'disabled'}>練記憶卡</button></div>
+<p class="small">紀錄只存在這台裝置的瀏覽器，建議固定用同一台上課。</p>${/github\.io$/.test(location.hostname)?'<p><a href="../">← 回進度主頁</a></p>':''}</div>`;
+m.querySelectorAll('.dayb[data-d]').forEach(b=>b.onclick=()=>{G.cur=+b.dataset.d;S=G.days[G.cur]||fresh();render()});
+const g=$('mcgo');if(g&&due)g.onclick=()=>{G.cur='mc';S=fresh();S.phase='mc';S.queue=dueCards().map(x=>'mc:'+x);render()}}
+function mcRun(m){if(S.i>=S.queue.length){m.innerHTML=`<div class="ticket card">${px('happy',72,'bob')}<span class="tag">記憶卡</span><h2>今天的記憶卡做完了</h2><p>答錯或用猜的卡明天會再出現，答對又有把握的會隔更久才回來。</p><div class="row"><span></span><button class="go" id="bk">回課程表</button></div></div>`;$('bk').onclick=()=>{G.cur=null;S=fresh();render()};return}memCard(m,S.queue[S.i].slice(3))}
+function intro(m){const rv=D.REV?`<li><b>複習</b>：昨天的重點和記憶卡，答錯過的會優先出現。</li>`:'';m.innerHTML=`<div class="ticket card"><span class="tag">第 ${G.cur} 天</span><h2>${esc(D.title)}</h2><div class="hero">${px('happy',96,'bob')}<p>${D.hero}</p></div><p>每一題先選答案，再告訴我你有多確定。答錯沒關係，那題會換個樣子再來找你。</p><div class="ana"><b>今天的課程</b><ul><li><b>課前小測</b>（${D.PRE.length} 題）：還沒學也沒關係，直接猜，下課前看你進步多少。</li>${rv}<li><b>上課</b>：${D.ks.length} 個重點，每個先讀一張重點卡，再做幾題練習。</li><li><b>綜合練習</b>：不同重點的題目混在一起，練習一眼看出是在考什麼。</li><li><b>隨堂測驗</b>（${D.POST.length} 題）：其中 ${D.POST.filter(x=>I[x].k==='X').length} 題是課堂上沒出現過的應用題。</li><li><b>課後回顧</b>：今天學會什麼、哪個觀念要小心、明天要複習什麼。</li></ul></div><p class="small">右邊的重點要連續答對又有把握才會亮，之後複習時再答對一次，才算真的記住。</p><div class="row"><button class="ghost" id="bk">回課程表</button><button class="go" id="b">開始上課</button></div></div>`;
+$('b').onclick=()=>{S=fresh();S.phase='pre';S.queue=D.PRE.slice();S.start=Date.now();render()};$('bk').onclick=()=>{G.cur=null;render()}}
+function buildRev(){const prev=G.days[G.cur-1];const q=D.REV.base.slice();if(prev){const wrongK=[...new Set(prev.log.filter(r=>!r.ok&&r.k!=='X').map(r=>r.k))];wrongK.forEach(k=>{const f=D.REV.fix[k];if(f&&!q.includes(f))q.push(f)})}
+const due=dueCards();const fresh12=D.REV.cards.filter(id=>!G.mc[id]).slice(0,12);const cards=[...new Set([...due,...fresh12])].map(x=>'mc:'+x);const out=[];const n=Math.max(q.length,cards.length);for(let j=0;j<n;j++){if(q[j])out.push(q[j]);if(cards[j*2])out.push(cards[j*2]);if(cards[j*2+1])out.push(cards[j*2+1])}cards.slice(n*2).forEach(c=>out.push(c));return out}
+function nextPhase(){const ps=phases();const n=ps[ps.indexOf(S.phase)+1];S.phase=n;S.i=0;
+if(n==='rev')S.queue=buildRev();
+if(n==='lesson')S.queue=D.LESSON.slice();
+if(n==='mix'){const extra=(S.reopen||[]).filter(x=>!D.MIX.includes(x));const q=D.MIX.slice();extra.forEach((x,j)=>q.splice(Math.min(q.length,1+j*2),0,x));S.queue=q}
+if(n==='post')S.queue=D.POST.slice();
+if(n==='done')S.end=Date.now();
+const nx={rev:['課前小測完成','答案先保密，隨堂測驗後一起對照。先複習昨天的重點，中間會穿插 port 號記憶卡。'],lesson:[D.REV?'複習完成':'課前小測完成',D.REV?'接下來開始上今天的新內容，每個重點先讀一張重點卡。':'答案先保密，隨堂測驗後一起對照。現在開始上課，每個重點先讀一張重點卡。'],mix:[`${D.ks.length} 個重點上完了`,'接下來是綜合練習：今天和之前的題目混在一起，剛才答錯的也會換個問法再出現。'],post:['練習結束',`最後是隨堂測驗：${D.POST.length} 題，答完不會馬上公布答案。其中有應用題，看你能不能把今天學的用出來。`]}[n];
+if(nx){$('main').innerHTML=`<div class="ticket card"><span class="tag">休息一下</span><h2>${nx[0]}</h2><p>${nx[1]}</p><div class="row"><span></span><button class="go" id="b">繼續 →</button></div></div>`;steps();side();save();$('b').onclick=render;return}
+render()}
+function card(m,k){const c=CARDS[k];const again=S.seen['@'+k];S.seen['@'+k]=1;m.innerHTML=`<div class="ticket card"><span class="tag"><b>${k}</b> 重點卡${again?' · 再看一次範例':''}</span><h2>${c[0]}</h2><div>${c[1]}</div><div class="ana">${c[2]}</div><div class="mnb">${px('happy',48)}<b>記憶口訣</b><p>${esc(MN[k])}</p><label for="own">自己編一個更好記的口訣（可不填，編過的會比別人給的更容易記住）</label><input id="own" maxlength="80" value="${esc(mine(k)||'')}"></div>${k==='K2'||k==='K3'||k==='K4'?towerHTML(0,true):''}<div class="row"><span class="small">用自己的話跟包包講一遍，再往下。</span><button class="go" id="b">懂了，試試看 →</button></div></div>`;$('b').onclick=()=>{const v=($('own')||{}).value;if(v&&v.trim()){G.mine=G.mine||{};G.mine[k]=v.trim()}S.i++;render()}}
+function towerHTML(click,show){let h='<div class="tower" role="group" aria-label="OSI 七層">';for(let n=7;n>=1;n--){const tint=`color-mix(in srgb,var(--green) ${6+n*3}%,var(--bg))`;h+=`<button class="lay${show?'':' empty'}" data-n="${n}" style="background:${tint}" ${click?'':'disabled'}><span class="n">${n}</span><span><span class="nm">${L[n][0]}</span><span class="en lat">${L[n][1]}</span></span></button>`}return h+'</div>'}
+function head(){const lab=PHN[S.phase]||'記憶卡';const k=cur.k;return`<span class="tag">${lab} · <b>${k==='X'?'應用題':k}</b>${k!=='X'?' '+KC[k]:''} · 第 ${S.i+1}/${S.queue.length} 題</span>`}
+function confHTML(){return`<div class="conf"><p>選好答案，再告訴我你有多確定：</p><div class="cb"><button class="c" data-c="2" disabled>穩了</button><button class="c" data-c="1" disabled>應該是</button><button class="c" data-c="0" disabled>用猜的</button></div></div>`}
+function shuffle(o,seed){for(let j=o.length-1;j>0;j--){const r=(seed*7+j*13+S.i)%(j+1);[o[j],o[r]]=[o[r],o[j]]}return o}
+function ticket(m){let body='';if(cur.type==='choice'){const o=shuffle(cur.opts.map((x,j)=>[x,j]),cur.id.charCodeAt(1)+cur.id.length);body=`<div class="opts">${o.map(([x,j])=>`<button class="opt" data-j="${j}">${esc(x[0])}</button>`).join('')}</div>`}else body=towerHTML(1,true);
+m.innerHTML=`<div class="ticket">${head()}<p class="q">${esc(cur.q)}</p>${body}${confHTML()}<div id="fb"></div></div>`;bindPick(m,c=>submit(c))}
+function bindPick(m,go){m.querySelectorAll('.opt,.lay').forEach(b=>b.onclick=()=>{if(m.querySelector('.fb'))return;m.querySelectorAll('.opt,.lay').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=+(b.dataset.j??b.dataset.n);m.querySelectorAll('.c').forEach(c=>c.disabled=false)});m.querySelectorAll('.c').forEach(c=>c.onclick=()=>go(+c.dataset.c))}
+function memCard(m,id){const c=MC[id];cur={id:'mc:'+id,k:'MC',type:'mem'};sel=null;t0=Date.now();const o=shuffle(c.opts.map((x,j)=>[x,j]),id.length+id.charCodeAt(1));const bx=(G.mc[id]||{}).box;
+m.innerHTML=`<div class="ticket"><span class="tag">記憶卡${bx?' · 第 '+bx+' 輪':' · 新卡'} · 第 ${S.i+1}/${S.queue.length} 題</span><p class="q mcq">${esc(c.q)}</p><div class="opts g2">${o.map(([x,j])=>`<button class="opt lat" data-j="${j}">${esc(x)}</button>`).join('')}</div>${confHTML()}<div id="fb"></div></div>`;
+bindPick(m,conf=>{m.querySelectorAll('.c').forEach(b=>b.disabled=true);const ok=sel===0;const st=G.mc[id]||{box:0};const nb=ok&&conf>0?Math.min(5,st.box+1):1;const due=addDays(ok&&conf>0?[1,3,7,14,30][nb-1]:1);G.mc[id]={box:nb,due};
+const rec={id:'mc:'+id,k:'MC',ph:S.phase,ok,conf,ans:c.opts[sel],sec:Math.round((Date.now()-t0)/1000),t:new Date().toISOString(),next:due};S.log.push(rec);
+m.querySelectorAll('.opt').forEach(b=>{b.disabled=true;const v=+b.dataset.j;if(v===0)b.classList.add('ok');else if(v===sel)b.classList.add('bad')});
+const wait=ok&&conf>0?{1:'明天',2:'3 天後',3:'一週後',4:'兩週後',5:'一個月後'}[nb]:'明天';
+$('fb').innerHTML=`<div class="fb${ok?'':' bad'}">${px(ok?(conf?'happy':'calm'):'sad',48,ok?'bob':'')}<h3>${ok?(conf?'答對！':'答對，不過是用猜的'):'答案是 '+esc(c.a)}</h3><p>這張卡 ${wait}再見。</p><div class="row"><span></span><button class="go" id="nx">下一張 →</button></div></div>`;$('nx').onclick=()=>{S.i++;render()};save()})}
+function submit(conf){const m=$('main');m.querySelectorAll('.c').forEach(c=>c.disabled=true);let ok,mis=null,ansTxt;
+if(cur.type==='choice'){const o=cur.opts[sel];ok=!!o[1];mis=o[2]||null;ansTxt=o[0]}else{ok=sel===cur.ans;mis=ok?null:(cur.wrong[sel]||(sel===8-cur.ans?'M1':null));ansTxt='第 '+sel+' 層'}
+const rec={id:cur.id,k:cur.k,ph:S.phase,ok,conf,mis,ans:ansTxt,sec:Math.round((Date.now()-t0)/1000),t:new Date().toISOString()};S.log.push(rec);
+const practice=S.phase==='lesson'||S.phase==='mix'||S.phase==='rev';
+if(!practice){S.i++;save();return render()}
+m.querySelectorAll('.opt,.lay').forEach(b=>{b.disabled=true;const v=+(b.dataset.j??b.dataset.n);const right=cur.type==='choice'?!!cur.opts[v][1]:v===cur.ans;if(right)b.classList.add('ok');else if(v===sel)b.classList.add('bad')});
+if(!ok)reopen();else S.kstreak[cur.k]=0;
+fbT=Date.now();$('fb').innerHTML=feedback(ok,conf,mis);$('nx').onclick=()=>{rec.fbSec=Math.round((Date.now()-fbT)/1000);S.i++;render()};side();save()}
+function reopen(){S.reopen=S.reopen||[];const alt=cur.alt&&!S.log.some(r=>r.id===cur.alt)?cur.alt:cur.id;if(S.phase==='lesson'&&cur.alt){S.queue.splice(Math.min(S.queue.length,S.i+4),0,alt)}else if(!S.reopen.includes(alt))S.reopen.push(alt);
+const ks=S.kstreak[cur.k]=(S.kstreak[cur.k]||0)+1;if(ks>=2&&S.phase==='lesson'){S.queue.splice(S.i+1,0,'@'+cur.k);S.kstreak[cur.k]=0}}
+function feedback(ok,conf,mis){const ex=cur.explain?`<p>${esc(cur.explain)}</p>`:'';const right=cur.type==='choice'?cur.opts.find(o=>o[1])[0]:cur.type==='order'?'由下往上：'+[1,2,3,4,5,6,7].map(n=>L[n][0]).join('、'):cur.type==='seq'?cur.steps.map(s=>s[0]).join(' → '):'第 '+cur.ans+' 層 '+L[cur.ans][0];
+const mnl=MN[cur.k]?`<p class="mn"><b>口訣</b> ${esc(mine(cur.k)||MN[cur.k])}</p>`:'';
+if(ok)return`<div class="fb">${px(conf===0?'calm':'happy',56,'bob')}<h3>答對！${conf===0?'不過你是用猜的喔':''}</h3>${conf===0?'<p>猜對不等於會了，記一下這句，等等會再考你一次。</p>':''}${ex}${conf===0?mnl:''}<div class="row"><span></span><button class="go" id="nx">下一題 →</button></div></div>`;
+const d=mis&&M[mis];const danger=conf===2?'<span class="danger">超有把握卻答錯了，這個陷阱要特別小心</span>':'';
+return`<div class="fb bad">${px('sad',56)}${danger}<h3>差一點！這題等等會換個樣子回來</h3><p>正確答案：<b>${esc(right)}</b></p>${d?`<dl><dt>你掉進的陷阱（${mis}）</dt><dd>${esc(d[0])}</dd><dt>為什麼很容易選它</dt><dd>${esc(d[1])}</dd><dt>關鍵差別</dt><dd>${esc(d[2])}</dd><dt>記住這句</dt><dd class="rule">${esc(d[3])}</dd></dl>`:ex}${mnl}<div class="row"><span class="small">慢慢看完再按就好。</span><button class="go" id="nx">懂了，下一題 →</button></div></div>`}
+function confFirst(m,after){m.querySelectorAll('#oc .c').forEach(c=>c.onclick=()=>{orderState.conf=+c.dataset.c;m.querySelectorAll('#oc .c').forEach(x=>{x.disabled=true});c.disabled=false;c.style.background='var(--mist)';$('og').hidden=false;t0=Date.now();after&&after()})}
+const confRow='<p class="small">開始前，先說說你有多確定：</p><div class="cb" id="oc"><button class="c" data-c="2">穩了</button><button class="c" data-c="1">應該是</button><button class="c" data-c="0">用猜的</button></div>';
+function order(m){const names=[1,2,3,4,5,6,7].sort((a,b)=>((a*5+3)%7)-((b*5+3)%7));orderState={next:1,err:0,first:null,conf:null};
+m.innerHTML=`<div class="ticket">${head()}<p class="q">${esc(cur.q)}</p>${confRow}<div id="og" hidden><div class="tiles">${names.map(n=>`<button class="tile" data-n="${n}">${L[n][0]}</button>`).join('')}</div>${towerHTML(0,false)}</div><div id="fb"></div></div>`;confFirst(m);
+m.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{const n=+b.dataset.n;if(orderState.first===null)orderState.first=n;
+if(n===orderState.next){b.classList.add('used');const lay=m.querySelector(`.lay[data-n="${n}"]`);lay.classList.remove('empty');lay.classList.add('ok');orderState.next++;if(orderState.next>7)finishSeq(orderState.first===7?'M1':null,'一次就排對，七層到手。','記得從最底下的實體層開始數，口訣「實鏈網傳．會表應」。','k2a')}else{orderState.err++;b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake')}})}
+function seq(m){const n=cur.steps.length;const idx=[...Array(n).keys()];const sh=[idx[n-1],...idx.slice(0,n-1)].reverse();orderState={next:0,err:0,first:null,conf:null};
+m.innerHTML=`<div class="ticket">${head()}<p class="q">${esc(cur.q)}</p>${confRow}<div id="og" hidden><div class="tiles">${sh.map(j=>`<button class="tile lat" data-j="${j}">${esc(cur.steps[j][0])}</button>`).join('')}</div><ol class="slots">${cur.steps.map((s,j)=>`<li data-j="${j}"><b class="lat">？</b><span class="small">${esc(s[1])}</span></li>`).join('')}</ol></div><div id="fb"></div></div>`;confFirst(m);
+m.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{const j=+b.dataset.j;if(orderState.first===null)orderState.first=j;
+if(j===orderState.next){b.classList.add('used');const li=m.querySelector(`.slots li[data-j="${j}"]`);li.classList.add('ok');li.querySelector('b').textContent=cur.steps[j][0];orderState.next++;if(orderState.next>=n)finishSeq(null,'順序完全正確：敲門、應門、進門。','記住：SYN 敲門、SYN-ACK 應門、ACK 進門。',cur.alt)}else{orderState.err++;b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake')}})}
+function finishSeq(mis,good,bad,alt){const ok=orderState.err===0;const conf=orderState.conf;
+const rec={id:cur.id,k:cur.k,ph:S.phase,ok,conf,mis,ans:'錯 '+orderState.err+' 次',sec:Math.round((Date.now()-t0)/1000),t:new Date().toISOString()};S.log.push(rec);
+if(!ok){S.reopen=S.reopen||[];if(alt&&!S.reopen.includes(alt))S.reopen.push(alt)}
+fbT=Date.now();cur.explain=ok?good:'排錯 '+orderState.err+' 次。'+bad;$('fb').innerHTML=feedback(ok,conf,mis);$('nx').onclick=()=>{rec.fbSec=Math.round((Date.now()-fbT)/1000);S.i++;render()};side();save()}
+function results(m){const ks=D.ks;const by=(ph,k)=>{const r=S.log.filter(x=>x.ph===ph&&x.k===k);return r.length?r[r.length-1].ok:null};
+const pr=ks.map(k=>{const pre=by('pre',k),post=by('post',k);const pl=S.log.filter(x=>x.k===k&&(x.ph==='lesson'||x.ph==='mix'));const acc=pl.length?Math.round(pl.filter(x=>x.ok).length/pl.length*100):0;return{k,pre,post,acc,n:pl.length}});
+const nPost=D.POST.filter(x=>I[x].k!=='X').length,nX=D.POST.length-nPost;
+const preS=S.log.filter(x=>x.ph==='pre'&&x.ok).length,postS=S.log.filter(x=>x.ph==='post'&&x.k!=='X'&&x.ok).length,xS=S.log.filter(x=>x.ph==='post'&&x.k==='X'&&x.ok).length;
+const rv=S.log.filter(x=>x.ph==='rev'&&x.k!=='MC'),mcl=S.log.filter(x=>x.k==='MC');
+const cal=[2,1,0].map(c=>{const r=S.log.filter(x=>x.conf===c&&x.ph!=='pre');return[c,r.length,r.length?Math.round(r.filter(x=>x.ok).length/r.length*100):null]});
+const dz=S.log.filter(x=>x.conf===2&&!x.ok&&x.mis);const dzM=[...new Set(dz.map(x=>x.mis))];
+const tomorrow=[...new Set([...D.nextKs,...S.log.filter(x=>!x.ok&&x.k!=='X'&&x.k!=='MC').map(x=>x.k)])].sort((a,b)=>+a.slice(1)-+b.slice(1));
+const mins=Math.max(1,Math.round(((S.end||Date.now())-S.start)/60000));const mk=v=>v===null?'—':v?'<span class="y">對</span>':'<span class="n0">錯</span>';
+const prevD=DAYS[G.cur-1];const allK=[...new Set([...(prevD?prevD.ks:[]),...ks])];
+m.innerHTML=`<div class="ticket card">${px('happy',72,'bob')}<span class="tag">課後回顧 · 第 ${G.cur} 天 · 花了約 ${mins} 分鐘</span><h2>一開始猜對 ${preS}/${D.PRE.length}，最後答對 ${postS}/${nPost}，應用題 ${xS}/${nX}</h2><p class="small">剛學完分數一定比較高。一週後和一個月後再考一次，才看得出真的記住多少。</p>
+${rv.length||mcl.length?`<h3 class="sec">複習</h3><p>昨天的重點 ${rv.filter(x=>x.ok).length}/${rv.length} 題答對；記憶卡 ${mcl.filter(x=>x.ok).length}/${mcl.length} 張答對。</p>`:''}
+<h3 class="sec">每個重點</h3><div class="scroll"><table class="res"><thead><tr><th>重點</th><th class="c">一開始</th><th class="c">練習答對</th><th class="c">最後</th></tr></thead><tbody>${pr.map(r=>`<tr><td><b class="lat">${r.k}</b> ${KC[r.k]}</td><td class="c">${mk(r.pre)}</td><td class="c">${r.n?r.acc+'%':'—'}</td><td class="c">${mk(r.post)}</td></tr>`).join('')}</tbody></table></div>
+<h3 class="sec">你的把握準不準</h3><div class="scroll"><table class="res"><thead><tr><th>你說</th><th class="c">題數</th><th class="c">實際答對</th></tr></thead><tbody>${cal.map(([c,n,a])=>`<tr><td>${['用猜的','應該是','穩了'][c]}</td><td class="c">${n}</td><td class="c">${a===null?'—':a+'%'}</td></tr>`).join('')}</tbody></table></div><p class="small">說「穩了」的題目最好接近全對。如果不到九成，代表有些地方你以為懂了，其實還沒。</p>
+<h3 class="sec">要小心的陷阱</h3>${dzM.length?`<ul>${dzM.map(x=>`<li><b>${x} ${esc(M[x][0])}</b>：${esc(M[x][3])}</li>`).join('')}</ul><p class="small">這些明天一定會再出現，3 天後再確認一次。</p>`:'<p>今天沒有掉進「超有把握卻答錯」的陷阱，很棒！</p>'}
+<h3 class="sec">明天會再見到</h3><p>${tomorrow.map(k=>`<b class="lat">${k}</b> ${KC[k]}`).join('、')}，會混在明天的新內容（${D.next}）之間出現。${Object.keys(G.mc).length?'記憶卡會照各自的間隔回來。':''}</p>
+<h3 class="sec">明天想先加強哪個重點？</h3><div class="pick" id="pk">${allK.map(k=>`<button data-k="${k}" class="${S.focus.includes(k)?'sel':''}">${k} ${KC[k]}</button>`).join('')}</div>
+${G.mine&&Object.keys(G.mine).length?`<h3 class="sec">你自己編的口訣</h3><ul>${Object.entries(G.mine).map(([k,v])=>`<li><b class="lat">${k}</b> ${esc(v)}</li>`).join('')}</ul><p class="small">之後的回饋會優先顯示你自己的版本。</p>`:''}<h3 class="sec">課後三個問題</h3><ol><li>哪一段最有用？</li><li>哪一段最浪費時間？</li><li>明天還會想打開這個頁面嗎？</li></ol>
+<h3 class="sec">作答紀錄</h3><p class="small">按複製，把紀錄連同上面三題的回答貼給老師。紀錄只存在這台裝置的瀏覽器。</p><textarea id="dump" readonly></textarea><div class="row"><button class="ghost" id="again">重上這一天</button><button class="ghost" id="bk">回課程表</button><button class="go" id="cp">複製紀錄</button></div></div>`;
+const dump=()=>{$('dump').value=JSON.stringify({day:G.cur,start:new Date(S.start).toISOString(),minutes:mins,focus:S.focus,mnemonics:G.mine||{},cards:G.mc,log:S.log})};dump();
+m.querySelectorAll('#pk button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;S.focus=S.focus.includes(k)?S.focus.filter(x=>x!==k):[...S.focus,k];b.classList.toggle('sel');dump();save()});
+$('cp').onclick=async()=>{try{await navigator.clipboard.writeText($('dump').value);$('cp').textContent='已複製'}catch(e){$('dump').select();$('cp').textContent='請手動複製上方文字'}};
+$('again').onclick=()=>{S=fresh();render()};$('bk').onclick=()=>{G.cur=null;render()}}
+function start(d){const g=d&&d.days?d:loadG();if(g){G=Object.assign({cur:null,days:{},mc:{},mine:{}},g);if(G.days[1]&&G.days[1].mine){G.mine=Object.assign({},G.days[1].mine,G.mine)}}if(G.cur==='mc')G.cur=null;S=G.cur?G.days[G.cur]||fresh():fresh();render()}
+window.claude?.hot?.snapshot?.(()=>{save();return G});
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
