@@ -1295,7 +1295,60 @@ LESSON:['@K76','d20k76a','d20k76b','d20k76c'],
 MIX:['d20m1','d20m2','d20m3','d20m4','d20m5','d20m6','d20m7','d20m8','d20m9','d20m10'],
 POST:['d20q1','d20q2','d20q3','d20q4','d20q5','d20q6','d20q7','d20q8','d20q9','d20q10','d20q11','d20q12','d20q13','d20q14','d20q15','d20q16','d20q17','d20q18','d20q19','d20q20','d20x1','d20x2'],next:'第 5 週：架構與雲端（第一個月完成！）',nextKs:['K56','K66','K74']};
 
-const SOON=[];
+// ===== day 21：雲端模型與責任分擔（第 5 週 Day 1）=====
+Object.assign(KC,{K77:'IaaS、PaaS、SaaS',K78:'責任分擔模型',K79:'雲端部署模型',K80:'CASB 與第三方風險'});
+Object.assign(M,{
+M88:['以為上了雲端，安全就全是雲端業者的事','付錢給雲端業者，好像就包到好。','責任分擔：業者負責「雲端本身」（機房、硬體、Hypervisor），客戶負責「雲端裡面」。不管哪種模型，資料和帳號權限永遠是客戶自己的責任。','雲端業者顧房子，你顧自己的東西和鑰匙。'],
+M89:['IaaS 和 SaaS 的責任搞反','名字都很像。','IaaS 拿到的是虛擬機，作業系統、修補、應用程式都歸客戶；SaaS 拿到的是現成軟體，系統和程式修補都是業者的事，客戶只管資料和帳號。','材料越原始，自己要做的越多。'],
+M90:['混合雲和多雲搞混','都是「不只一種」。','Hybrid 混合雲是「公有雲 + 私有雲」接在一起；Multi-cloud 多雲是同時用好幾家公有雲業者（例如 AWS 加 Azure），避免被單一業者綁住。','混合是公私混搭，多雲是多家業者。'],
+M91:['以為 CASB 是防火牆','都是放在中間檢查的東西。','CASB 放在使用者和雲端服務之間，專門看「誰在用哪些雲端服務、怎麼用」，能抓到影子 IT、套用雲端存取政策；一般防火牆只看 IP 和 port。','CASB 是雲端服務的管理員，不是門口警衛。']});
+Object.assign(CARDS,{
+K77:['IaaS、PaaS、SaaS：拿到多少、要顧多少','<div class="scroll"><table class="res"><thead><tr><th>模型</th><th>你拿到什麼</th><th>例子</th><th>你要負責</th></tr></thead><tbody><tr><td><b>IaaS</b></td><td>虛擬機、網路、儲存</td><td>AWS EC2、Azure VM</td><td>作業系統、修補、應用程式、資料、存取</td></tr><tr><td><b>PaaS</b></td><td>執行平台</td><td>Azure App Service、Heroku</td><td>程式碼、資料、存取</td></tr><tr><td><b>SaaS</b></td><td>現成軟體</td><td>Microsoft 365、Gmail</td><td>資料、帳號與存取設定</td></tr></tbody></table></div>','吃披薩記法：IaaS 是買材料回家自己烤，PaaS 是外帶，SaaS 是去店裡吃。'],
+K78:['責任分擔模型（Shared Responsibility）','<ul><li><b>雲端業者</b>：負責「雲端本身」的安全：機房、硬體、Hypervisor。</li><li><b>客戶</b>：負責「雲端裡面」的安全。模型越往 SaaS，客戶要顧的越少。</li><li>不管哪種模型，<b>資料和帳號權限永遠是客戶的責任</b>。</li><li><b>Responsibility matrix 責任矩陣</b>：合約裡寫清楚誰負責什麼的表格。</li></ul>','IaaS 的 Linux 核心有漏洞？客戶自己修。SaaS 的伺服器要修補？業者修。'],
+K79:['雲端部署模型','<ul><li><b>Public 公有雲</b>：大家共用業者的雲。</li><li><b>Private 私有雲</b>：只給一家組織用。</li><li><b>Hybrid 混合雲</b>：公有雲 + 私有雲接在一起。</li><li><b>Community 社群雲</b>：同產業的組織一起共用（例如幾家醫院）。</li><li><b>Multi-cloud 多雲</b>：同時用好幾家業者，提高韌性、避免被單一業者綁住（vendor lock-in）。</li></ul>','混合是公私混搭，多雲是多家業者，社群是同業共用。'],
+K80:['CASB 與第三方風險','<ul><li><b>CASB</b>（Cloud Access Security Broker）：放在使用者和雲端服務之間，監控並控管雲端使用。可以找出<b>影子 IT</b>（員工私下用的雲端服務）、套用資料保護政策。</li><li><b>Third-party vendors 第三方業者</b>：每多用一個 SaaS，就多一個要評估的風險；要做廠商風險評估、看合約裡的責任矩陣。</li></ul>','想知道員工偷用哪些雲端服務 → CASB。']});
+Object.assign(MN,{K77:'材料、外帶、內用：IaaS 自己烤，SaaS 坐著吃。',K78:'業者顧雲端本身，你顧雲端裡面；資料和帳號永遠是你的。',K79:'公有大家用、私有自己用、混合公私搭、社群同業用、多雲多家用。',K80:'CASB 夾在中間看雲端怎麼被用，專抓影子 IT。'});
+Object.assign(I,{
+d21p1:C('公司用 SaaS 的 CRM，CRM 伺服器的作業系統修補由誰負責？','K78',[['SaaS 業者',1],['公司自己',0,'M89'],['雙方一半一半',0],['網路業者 ISP',0]]),
+d21p2:C('想知道員工私下用了哪些雲端服務，用什麼工具？','K80',[['CASB',1],['WAF',0],['防火牆',0,'M91'],['VPN',0]]),
+d21p3:C('同時使用 AWS 和 Azure，避免被單一業者綁住，叫？','K79',[['Multi-cloud 多雲',1],['Hybrid 混合雲',0,'M90'],['Community 社群雲',0],['Private 私有雲',0]]),
+d21p4:C('哪一種服務模型，客戶要負責的最多？','K77',[['IaaS',1],['PaaS',0],['SaaS',0,'M89'],['都一樣',0,'M88']]),
+r21k76:C('複習：日誌出現 UNION SELECT，最對症的解藥？','K76',[['參數化查詢',1],['多買防火牆',0,'M87'],['HSTS',0],['加鹽',0]],{explain:'一把鑰匙開一把鎖。'}),
+r21k71:C('複習：限制勒索軟體擴散最有效？','K71',[['分段',1],['加密',0,'M83'],['監控',0],['修補',0]],{explain:'蓋隔間。'}),
+r21k74:C('複習：5 分鐘內從台北和德國登入？','K74',[['Impossible travel',1],['Concurrent session usage',0,'M84'],['Account lockout',0],['Blocked content',0]],{explain:'先後太遠，人不可能到。'}),
+d21k77a:C('公司租了雲端虛擬機，自己裝作業系統和資料庫，這是哪種模型？','K77',[['IaaS',1],['PaaS',0],['SaaS',0,'M89'],['Private cloud',0,'M90']],{alt:'d21k77b',explain:'拿到的是虛擬機 = IaaS。'}),
+d21k77b:C('開發團隊只上傳程式碼，作業系統和執行環境都由平台負責，這是？','K77',[['PaaS',1],['IaaS',0,'M89'],['SaaS',0],['On-premises',0]],{explain:'外帶：平台幫你烤好，你只管自己的程式。'}),
+d21k77c:C('公司直接用 Gmail 收信，屬於？','K77',[['SaaS',1],['IaaS',0,'M89'],['PaaS',0],['Hybrid',0,'M90']],{explain:'現成軟體，坐著吃。'}),
+d21k78a:C('公司用 IaaS 的 VM，發現 Linux 核心有漏洞，誰負責修？','K78',[['公司自己',1],['雲端業者',0,'M89'],['Linux 社群',0],['不用修，雲端很安全',0,'M88']],{alt:'d21k78b',explain:'IaaS 的作業系統歸客戶管。'}),
+d21k78b:C('不管哪種雲端模型，客戶都一定要負責的兩件事？','K78',[['資料，以及帳號與存取權限',1],['機房的實體門禁',0,'M88'],['Hypervisor 的修補',0,'M88'],['硬體維修',0]],{explain:'資料和鑰匙永遠是你的。'}),
+d21k79a:C('公司把敏感系統留在自己的私有雲，網站放在公有雲，兩邊互通。這叫？','K79',[['Hybrid 混合雲',1],['Multi-cloud',0,'M90'],['Community cloud',0],['Public cloud',0]],{alt:'d21k79b',explain:'公私混搭。'}),
+d21k79b:C('幾家醫院一起共用一套符合醫療法規的雲端，叫？','K79',[['Community 社群雲',1],['Hybrid',0,'M90'],['Multi-cloud',0,'M90'],['Private',0]],{explain:'同業共用。'}),
+d21k80a:C('CASB 放在哪裡？做什麼？','K80',[['使用者和雲端服務之間，監控與控管雲端使用',1],['網站伺服器前，擋 SQLi',0,'M91'],['機房門口，管人員進出',0],['員工電腦上，掃病毒',0]],{alt:'d21k80b',explain:'夾在中間看雲端怎麼被用。'}),
+d21k80b:C('公司和雲端業者簽約時，寫明哪些安全工作由誰負責的表格叫？','K80',[['Responsibility matrix 責任矩陣',1],['CRL',0],['SLA 就是這個',0],['Gap analysis',0]],{explain:'白紙黑字寫清楚誰顧什麼。'}),
+d21c1:C('情境：公司用 Microsoft 365，有員工把共享資料夾設成「任何人都能看」，導致資料外洩。這是誰的責任？','K78',[['公司（客戶）',1],['Microsoft',0,'M88'],['網路業者',0],['沒有人',0]]),
+d21c2:C('情境：資安部發現行銷部偷用好幾個沒核准的雲端儲存服務，想全面掌握並控管，最適合？','K80',[['導入 CASB',1],['加裝 WAF',0,'M91'],['關掉 Wi-Fi',0],['改用 IaaS',0]]),
+d21c3:C('情境：只用一家雲端業者，對方大當機時整個公司停擺。下列哪個策略最能降低這種風險？','K79',[['Multi-cloud 多雲',1],['改用 SaaS',0,'M89'],['Community cloud',0],['加強密碼',0]]),
+d21c4:C('情境：用 PaaS 開發 App，下列哪一項是客戶的責任？','K77',[['自己寫的程式碼有沒有漏洞',1],['平台作業系統修補',0,'M89'],['機房電力',0,'M88'],['Hypervisor 安全',0,'M88']]),
+d21q1:C('SaaS 模式下誰負責應用程式修補？','K78',[['業者',1],['客戶',0,'M89'],['雙方',0],['ISP',0]]),
+d21q2:C('監控員工使用未核准雲端服務的工具？','K80',[['CASB',1],['WAF',0,'M91'],['SIEM',0],['NAC',0]]),
+d21q3:C('Azure VM 屬於？','K77',[['IaaS',1],['PaaS',0],['SaaS',0,'M89'],['FaaS',0]]),
+d21q4:C('公有雲加私有雲接在一起？','K79',[['Hybrid',1],['Multi-cloud',0,'M90'],['Community',0],['Private',0]]),
+d21q5:C('雲端業者負責的是？','K78',[['機房、硬體、Hypervisor',1],['客戶的資料',0,'M88'],['客戶的帳號權限',0,'M88'],['客戶自己的程式碼',0]]),
+d21q6:C('多雲的主要好處？','K79',[['提高韌性並避免被單一業者綁住',1],['比較便宜一定省錢',0],['不用管安全',0,'M88'],['等於混合雲',0,'M90']]),
+d21x1:C('應用題：一家新創要上線：網站跑在 AWS EC2、信箱用 Gmail、客戶資料放在 AWS 的資料庫服務。下列哪個說法最正確？','X',[['EC2 的作業系統修補要自己做；Gmail 的系統修補由 Google 負責；不管哪個，資料和帳號權限都是新創自己要管',1],['全部都上雲了，所以都是業者的責任',0,'M88'],['Gmail 是 IaaS，要自己修補',0,'M89'],['EC2 由 AWS 負責作業系統修補',0,'M89']],{explain:'依模型分責任，但資料和帳號永遠是自己的。'}),
+d21x2:C('應用題：資安主管想在三個月內弄清楚「公司資料流到了哪些雲端服務」，並能阻擋上傳到未核准服務。最合適的第一步？','X',[['導入 CASB 找出影子 IT 並設定雲端使用政策',1],['禁止所有人上網',0],['改買更大的防火牆',0,'M91'],['把所有服務改成 IaaS',0,'M89']],{explain:'雲端怎麼被用，交給 CASB 看。'})});
+Object.assign(MC,{
+iaas:{q:'拿到虛擬機、要自己修作業系統？',a:'IaaS',opts:['IaaS','PaaS','SaaS','FaaS']},
+srm:{q:'不管哪種模型，客戶都要顧？',a:'資料與帳號權限',opts:['資料與帳號權限','機房門禁','Hypervisor','硬體']},
+casb:{q:'抓雲端影子 IT？',a:'CASB',opts:['CASB','WAF','IDS','DLP']},
+mcl:{q:'同時用多家雲端業者？',a:'Multi-cloud',opts:['Multi-cloud','Hybrid','Community','Private']}});
+DAYS[21]={title:'第二十一堂課：雲端模型與責任分擔',sub:'雲端模型與責任分擔',wk:5,hero:'第二個月開始囉！這週學「架構」：公司的系統要怎麼蓋才安全。今天先從雲端開始：租虛擬機、用現成軟體，差在哪裡？出事的時候，到底是誰要負責？',ks:['K77','K78','K79','K80'],
+PRE:['d21p1','d21p2','d21p3','d21p4'],REV:{base:['r21k76','r21k71','r21k74'],fix:{K76:'d20k76b'},cards:['k76a','k76b','k76c','seg','conc']},
+LESSON:['@K77','d21k77a','d21k77b','d21k77c','@K78','d21k78a','d21k78b','@K79','d21k79a','d21k79b','@K80','d21k80a','d21k80b'],
+MIX:['d21c1','d21c2','d21c3','d21c4'],
+POST:['d21q1','d21q2','d21q3','d21q4','d21q5','d21q6','d21x1','d21x2'],next:'虛擬化、容器與特殊系統',nextKs:['K77','K78','K80']};
+
+const SOON=[[22, "第二十二堂課：虛擬化、容器與特殊系統"], [23, "第二十三堂課：安全區域與網路設備"], [24, "第二十四堂課：VPN、SASE 與部署屬性"]];
 const PHN={pre:'課前小測',rev:'複習',lesson:'上課',mix:'綜合練習',post:'隨堂測驗',done:'課後回顧'};
 const KEY='baobao-course-v1',OLD='netdesk-day1-v1';
 const fresh=()=>({phase:'intro',queue:[],i:0,log:[],seen:{},kstreak:{},start:Date.now(),focus:[]});
@@ -1314,7 +1367,7 @@ function steps(){if(!D||G.cur==='mc'){$('steps').innerHTML='';return}const ps=ph
 function kState(k){const l=S.log.filter(r=>r.k===k&&(r.ph==='lesson'||r.ph==='mix'));if(!l.length)return['','還沒學'];const last2=l.slice(-2);const good=last2.length===2&&last2.every(r=>r.ok&&r.conf>0);return good?['hold','快記住了']:['learn','練習中']}
 function side(){const a=document.querySelector('aside');if(!D||G.cur==='mc'){a.hidden=true;return}a.hidden=false;$('sideh').textContent=`今天的 ${D.ks.length} 個重點`;$('map').innerHTML=D.ks.map(k=>{const[c,t]=kState(k);return`<div class="kn ${c}"><span class="id">${k}</span><span class="nm">${KC[k]}</span><span class="st">${t}</span></div>`}).join('');
 const tot=D.PRE.length+D.LESSON.length+D.MIX.length+D.POST.length+(D.REV?6:0);const done=S.log.length+Object.keys(S.seen).filter(x=>x[0]==='@').length;const p=S.phase==='done'?100:Math.min(99,Math.round(done/tot*100));$('prog').style.width=p+'%';$('progt').textContent=S.phase==='intro'?'還沒開始':S.phase==='done'?'今天的課上完了！':'今天進度約 '+p+'%'}
-function hdr(){$('h1').textContent=G.cur&&G.cur!=='mc'?`跟著包包學網路 · 第 ${G.cur} 天`:'跟著包包學網路';$('sub').textContent=G.cur==='mc'?'記憶卡：今天到期的卡片':D?`Security+ 第 ${D.wk||1} 週：${D.sub}。約 25–30 分鐘。`:'Security+ 前 4 週：從網路基礎到攻擊與緩解'}
+function hdr(){$('h1').textContent=G.cur&&G.cur!=='mc'?`跟著包包學網路 · 第 ${G.cur} 天`:'跟著包包學網路';$('sub').textContent=G.cur==='mc'?'記憶卡：今天到期的卡片':D?`Security+ 第 ${D.wk||1} 週：${D.sub}。約 25–30 分鐘。`:'Security+ 12 週：從網路基礎到考前衝刺'}
 function render(){D=G.cur&&G.cur!=='mc'?DAYS[G.cur]:null;hdr();steps();side();save();$('hm').innerHTML=px(S.phase==='done'?'happy':'calm',64);try{window.scrollTo(0,0)}catch(e){}const m=$('main');
 if(!G.cur)return home(m);if(G.cur==='mc')return mcRun(m);
 if(S.phase==='intro')return intro(m);if(S.phase==='done')return results(m);
