@@ -115,7 +115,6 @@ summary{cursor:pointer;color:var(--soft);font-size:14px;min-height:32px}
 .msg.err{color:var(--red)}
 </style>
 
-<div class="demo" id="demo" hidden>這是示範畫面。在這個網站上完第一堂課後，這裡就會換成你自己的紀錄。</div>
 <header class="band">
   <div class="in top">
     <div>
@@ -130,7 +129,7 @@ summary{cursor:pointer;color:var(--soft);font-size:14px;min-height:32px}
 
 <section class="band">
   <div class="in">
-    <h2>第一個月的郵路</h2>
+    <h2>Security+ 的郵路</h2>
     <p class="note">每一站是一堂課。上完一堂，包包就往前走一站。</p>
     <div id="route"></div>
     <div class="far" id="far"></div>
@@ -221,12 +220,13 @@ const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const shift=n=>{const d=new Date();d.setDate(d.getDate()+n);return d};
 const TODAY=ymd(new Date());
-const WEEKS=[['W1','網路基礎','--w1'],['W2','資安總論','--w2'],['W3','威脅與社交工程','--w3'],['W4','攻擊與緩解','--w4']];
+const WEEKS=[['W1','網路基礎','--w1'],['W2','資安總論','--w2'],['W3','威脅與社交工程','--w3'],['W4','攻擊與緩解','--w4'],['W5','架構與雲端','--w1'],['W6','資料保護與韌性','--w2'],['W7','弱點與身分','--w3'],['W8','監控與偵測','--w4'],['W9','事件應變與鑑識','--w1'],['W10','資安管理與合規','--w2'],['W11','總複習與模擬考','--w3'],['W12','PBQ 與考前衝刺','--w4']];
 const T=['','OSI 七層','TCP、UDP 與 port','IP、子網與 NAT','DNS、DHCP、ARP','第 1 週總複習'];
 for(let d=6;d<=10;d++)T[d]='資安總論 '+(d-5)+'/5';
 for(let d=11;d<=15;d++)T[d]='威脅與社交工程 '+(d-10)+'/5';
 for(let d=16;d<=20;d++)T[d]='攻擊與緩解 '+(d-15)+'/5';
-const N=20;
+for(const[d,t]of Object.entries({}))T[+d]=t;
+const N=60;
 const KC={K1:'分層的目的',K2:'OSI 層序',K3:'各層職責',K4:'協定與設備歸層',K5:'封裝與 PDU',K6:'TCP/IP 四層對照',K7:'層次決定控制措施',K8:'TCP 與 UDP',K9:'三向交握與 SYN Flood',K10:'明文服務換加密版',K11:'IP 位址與 CIDR',K12:'算可用位址',K13:'私有、APIPA 與本機位址',K14:'NAT 與 PAT'};
 const KDAY={1:['K1','K2','K3','K4','K5','K6','K7'],2:['K8','K9','K10'],3:['K11','K12','K13','K14']};
 const EXAM=new Date(2027,2,1);
@@ -237,23 +237,10 @@ const PXC={o:'#3a2a1c',w:'#fffaf0',t:'#d9b77a',h:'#e05a4f',p:'#f29ca3',e:'#3a2a1
 function rects(mood){const rows=PXS.base.map(r=>r==='M1'?PXS[mood][0]:r==='M2'?PXS[mood][1]:r);let r='';rows.forEach((row,y)=>[...row].forEach((ch,x)=>{if(PXC[ch])r+=`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${PXC[ch]}"/>`}));return r}
 const px=(mood,w,cls)=>`<svg class="px ${cls||''}" width="${w}" height="${Math.round(w*12/14)}" viewBox="0 0 14 12" role="img" aria-label="包包">${rects(mood)}</svg>`;
 
-function sample(){
-  const at=n=>{const d=shift(-n);d.setHours(21,0,0,0);return d.toISOString()};
-  const day=(ks,n,preOk)=>{const log=[];ks.forEach((k,i)=>log.push({k,ph:'pre',ok:i%3===0||i<preOk,conf:1,t:at(n)}));ks.forEach((k,i)=>{log.push({k,ph:'lesson',ok:i!==2,conf:1,t:at(n)});log.push({k,ph:'mix',ok:true,conf:2,t:at(n)})});ks.forEach((k,i)=>log.push({k,ph:'post',ok:i!==1,conf:2,t:at(n)}));return log};
-  const d1=day(KDAY[1],9,1),d2=day(KDAY[2],8,0),d3=day(KDAY[3],5,1);
-  ['K2','K4','K7'].forEach(k=>d2.unshift({k,ph:'rev',ok:true,conf:2,t:at(8)}));
-  ['K8','K10'].forEach(k=>d3.unshift({k,ph:'rev',ok:true,conf:2,t:at(5)}));
-  const extra=[13,12,11,10,6,4,2,1].map(n=>({k:'MC',ph:'mc',ok:true,conf:2,t:at(n)}));
-  const mc={};const ids=['p20','p22','p23','p25','p53','p80','p110','p143','p161','p443','p445','p3389','p67','p123','p389','p636'];
-  ids.forEach((id,i)=>{const box=[1,2,3,4,5,2,1,3,2,4,1,2,1,1,2,3][i];mc[id]={box,due:ymd(shift(i%5===0?0:box*2-1))}});
-  return{cur:null,days:{1:{phase:'done',log:d1},2:{phase:'done',log:d2.concat(extra)},3:{phase:'mix',log:d3}},mc,mine:{K2:'披薩別亂丟：Please Do Not Throw Sausage Pizza Away，從地板往上數',K5:'段包框位，像剝洋蔥一樣一層一層拆',K9:'敲門、應門、進門，只敲不進就是 SYN Flood'}};
-}
-
-let G=null,demo=false;
+let G=null;
 try{const v=localStorage.getItem(KEY);if(v)G=JSON.parse(v)}catch(e){}
-if(!G||!G.days||!Object.values(G.days).some(s=>s&&s.phase&&s.phase!=='intro')){G=sample();demo=true}
+if(!G||!G.days)G={days:{}};
 G.mc=G.mc||{};G.mine=G.mine||{};
-$('demo').hidden=!demo;
 
 const S=d=>G.days[d]||G.days[String(d)];
 const isDone=d=>S(d)&&S(d).phase==='done';
@@ -271,9 +258,8 @@ const toExam=Math.max(0,Math.ceil((EXAM-new Date())/864e5));
 /* header */
 const half=cur<=N&&isHalf(cur);
 let say;
-if(demo)say='嗨，我是<b>包包</b>！這裡會記下你一路上完的課、讀書的日子和記憶卡。';
-else if(due)say=`今天有 <b>${due}</b> 張記憶卡到期，先花 ${Math.max(1,Math.round(due/3))} 分鐘練完，再上新課。`;
-else if(cur>N)say='第一個月的 20 堂課全部上完了！下一站是 Security+ 模擬考。';
+if(due)say=`今天有 <b>${due}</b> 張記憶卡到期，先花 ${Math.max(1,Math.round(due/3))} 分鐘練完，再上新課。`;
+else if(cur>N)say='Security+ 的 60 堂課全部上完了！照考前一週計畫複習記憶卡，去把證照拿回來。';
 else if(half)say=`第 ${cur} 天「${esc(T[cur])}」上到一半，從上次停的地方接著上。`;
 else if(streak>=3)say=`已經連續 <b>${streak}</b> 天了！今天上第 ${cur} 天「${esc(T[cur])}」。`;
 else say=`今天上第 ${cur} 天「${esc(T[cur])}」，大約 25 到 30 分鐘。`;
@@ -291,7 +277,7 @@ function drawRoute(){
   const P=[];for(let i=0;i<N;i++){const r=Math.floor(i/cols),c=i%cols;P.push([mx+(r%2?cols-1-c:c)*step,top+r*gap])}
   const path=n=>{let d=`M${P[0][0]},${P[0][1]}`;for(let i=1;i<n;i++){const[x,y]=P[i],[,py]=P[i-1];if(y===py)d+=`L${x},${y}`;else{const s=x>W/2?1:-1;d+=`C${x+s*b*1.3},${py} ${x+s*b*1.3},${y} ${x},${y}`}}return d};
   const reach=Math.min(N,cur);
-  let o=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="第一個月 20 堂課的進度路線，目前在第 ${Math.min(cur,N)} 站">`;
+  let o=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Security+ 60 堂課的進度路線，目前在第 ${Math.min(cur,N)} 站">`;
   o+=`<path d="${path(N)}" fill="none" stroke="var(--line)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`;
   o+=`<path d="${path(N)}" fill="none" stroke="var(--card)" stroke-width="2" stroke-dasharray="6 8"/>`;
   if(reach>1)o+=`<path d="${path(reach)}" fill="none" stroke="var(--green)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`;
@@ -308,7 +294,7 @@ const ro=new ResizeObserver(drawRoute);ro.observe(route);drawRoute();
 $('far').innerHTML=FAR.map((f,i)=>`<div class="${i===0?'now':''}"><b>${f[0]}</b>${f[1]}</div>`).join('');
 
 /* stamps */
-$('stampnote').textContent=nDone?`已經收了 ${nDone} 張，還差 ${N-nDone} 張集滿第一個月。`:'上完第一堂課就會拿到第一張郵票。';
+$('stampnote').textContent=nDone?`已經收了 ${nDone} 張，還差 ${N-nDone} 張集滿 Security+。`:'上完第一堂課就會拿到第一張郵票。';
 let sh='';for(let d=1;d<=N;d++){const w=WEEKS[Math.floor((d-1)/5)];const cls=isDone(d)?'':isHalf(d)?'half':'no';
   const dt=doneDate[d];const pm=dt?`<span class="pm">${pad(dt.getMonth()+1)}.${pad(dt.getDate())}<br>收件</span>`:'';
   sh+=`<div class="st ${cls}" style="--c:var(${w[2]})"><div class="f"><b>${d}</b><small>${esc(T[d])}${cls==='half'?'<br>上到一半':''}</small></div>${pm}</div>`}
