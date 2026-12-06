@@ -1,6 +1,6 @@
 const {chromium}=require('playwright');
-const URL='file:///tmp/claude-0/-home-user/7b3035bb-18d5-5d04-afad-ee84ac1e82e8/scratchpad/day1/network-desk-day1.html';
-const SP='/tmp/claude-0/-home-user/7b3035bb-18d5-5d04-afad-ee84ac1e82e8/scratchpad/';
+const URL='file:///tmp/claude-0/-home-user/7b3035bb-18d5-5d04-afad-ee84ac1e82e8/scratchpad/life/day1/network-desk-day1.html';
+const SP='/tmp/claude-0/-home-user/7b3035bb-18d5-5d04-afad-ee84ac1e82e8/scratchpad/life/';
 async function play(p,name,day){let guard=0;
  while(guard++<400){
   if(await p.$('#cp')) break;
@@ -22,7 +22,7 @@ for(const [w,h,name] of [[1280,900,'desk'],[390,844,'phone']]){
  const p=await b.newPage({viewport:{width:w,height:h}});p.on('pageerror',e=>errs.push(name+': '+e.message));p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});
  await p.goto(URL);await p.waitForTimeout(500);
  await p.screenshot({path:SP+name+'-home0.png'});
- const nd=(await p.$$eval('.dayb[data-d]',bs=>bs.map(b=>b.dataset.d))).filter(d=>+d>=+(process.env.FROM||0));
+ const nd=(await p.$$eval('.dayb[data-d]',bs=>bs.map(b=>b.dataset.d))).filter(d=>+d>=+(process.env.FROM||0)&&+d<=+(process.env.TO||99));
  for(const d of nd){await p.click(`.dayb[data-d="${d}"]`);if(d===nd.at(-1))await p.screenshot({path:SP+name+'-intro.png',fullPage:true});await p.click('#b');await play(p,name,d);if(d===nd.at(-1))await p.screenshot({path:SP+name+'-res.png',fullPage:true});await p.click('#bk')}
  await p.screenshot({path:SP+name+'-home1.png',fullPage:true});
  console.log(name,'mc state',await p.evaluate(()=>{const g=JSON.parse(localStorage.getItem('baobao-course-v1'));return Object.keys(g.mc).length+' cards; '+JSON.stringify(Object.values(g.mc).slice(0,3))}));

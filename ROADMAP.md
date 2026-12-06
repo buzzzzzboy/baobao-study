@@ -1,6 +1,6 @@
 # 資安證照考取：後續開發計畫
 
-> 搭配 HANDOFF.md 一起看。做完一項就打勾、寫日期，並在 HANDOFF 更新紀錄加一行。
+> 搭配 [HANDOFF.md](/mnt/project-files/HANDOFF.md) 一起看。做完一項就打勾、寫日期，並在 HANDOFF 更新紀錄加一行。
 > 順序是依 Shane 的上課時程排的：誰先要用到，誰先做。標「先問 Shane」的項目，開工前要先取得 Shane 同意。
 
 最後更新：2026-12-06
@@ -31,7 +31,7 @@
 
 ## 第 2 優先：滲透測試講義第 3–12 週（2027-03-08 前）
 
-**一次寫一週**，照 專案資料夾 pentest-handouts/HANDOFF.md 的格式與規則（概念層級、合法平台）。每寫完一週就轉成 html 推上 /pentest/，主頁講義區塊的「目前寫好第 X 週」也要改。
+**一次寫一週**，照 [pentest-handouts/HANDOFF.md](/mnt/project-files/pentest-handouts/HANDOFF.md) 的格式與規則（概念層級、合法平台）。每寫完一週就轉成 html 推上 /pentest/，主頁講義區塊的「目前寫好第 X 週」也要改。
 
 - [ ] 第 3 週 資訊蒐集與列舉
 - [ ] 第 4 週 Web 漏洞（上）

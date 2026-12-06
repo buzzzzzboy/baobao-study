@@ -104,6 +104,7 @@ textarea{width:100%;min-height:120px;font:13px/1.4 ui-monospace,monospace;border
 .pick button{font:inherit;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;min-height:44px;padding:6px 12px;cursor:pointer}
 .pick button.sel{border-color:var(--green);background:var(--mist)}
 
+.card .life{border-left:4px solid #d9b77a;background:var(--tan);border-radius:0 12px 12px 0;padding:10px 14px;margin:14px 0}.card .life b{display:block;font-size:.9em;margin-bottom:4px}.card .life p{margin:0}
 .mnb{border:2px dashed var(--green);border-radius:12px;padding:12px 16px;margin:14px 0}
 .mnb p{margin:4px 0 10px;font-size:18px;font-weight:700}
 .mnb label{display:block;font-size:13px;color:var(--soft);margin-bottom:6px}
@@ -173,6 +174,17 @@ K7:['設備只看得到自己那幾層','這是第一天最重要的一張卡，
 K8:['TCP 與 UDP：掛號信和傳單','兩個都在第 4 層傳輸層，個性完全不同：<ul><li><b>TCP</b>：先建立連線、按順序送、掉了會重傳。像掛號信，要對方簽收。用在網頁、Email、檔案傳輸、SSH。</li><li><b>UDP</b>：不建立連線、不保證送達，但快、負擔小。像發傳單，丟了就算。用在 DNS 查詢、直播串流、視訊通話、線上遊戲、DHCP。</li></ul>','考試陷阱：<b>可靠不等於安全</b>。TCP 和 UDP 都不加密，加密是 TLS、SSH 這些協定另外做的。'],
 K9:['三向交握：敲門、應門、進門','TCP 連線開始前，雙方要先打招呼三次：<ul><li>1 用戶端送 <b>SYN</b>：我想連線。</li><li>2 伺服器回 <b>SYN-ACK</b>：好，我也準備好了。</li><li>3 用戶端送 <b>ACK</b>：收到，開始傳。</li></ul>結束連線用 <b>FIN</b>（好好說再見），強制中斷用 <b>RST</b>（直接掛電話）。','<b>SYN Flood</b>：攻擊者狂送 SYN，卻永遠不送最後的 ACK。伺服器每收到一個 SYN 就留一個位置等對方，位置被佔滿後，正常使用者就連不進來。這是阻斷服務攻擊（DoS），發生在第 4 層。'],
 K10:['明文服務換成加密版','有些老協定傳帳號密碼時完全不加密，任何人在中間都看得到。考試要你認得它們的加密替代：<ul><li>Telnet（23）→ <b>SSH（22）</b></li><li>FTP（20/21）→ <b>SFTP（22）</b>或 <b>FTPS（989/990）</b></li><li>HTTP（80）→ <b>HTTPS（443）</b></li><li>POP3（110）→ <b>POP3S（995）</b>；IMAP（143）→ <b>IMAPS（993）</b></li><li>LDAP（389）→ <b>LDAPS（636）</b>；SNMP v1/v2 → <b>SNMPv3</b></li></ul>','考題看到 23、21、80、110、143 開著，答案通常是「換成加密版本」，不是「換一個 port」。port 號本身不會加密任何東西。']};
+const LIFE={
+K1:'你換了新手機、從 4G 換成家裡 Wi-Fi，LINE 照樣能傳訊息，App 一行都不用改。因為「怎麼傳」是下面幾層的事，LINE 只管上面寫什麼內容。',
+K2:'修網路時其實就在由下往上數：先看網路線有沒有插好、Wi-Fi 有沒有連上（1、2 層），再看有沒有拿到 IP（3 層），最後才懷疑是不是 App 或網站本身壞了（7 層）。',
+K3:'用 Uber Eats 點餐：外送員騎的馬路是第 1 層；在你家社區裡找到你這棟樓是第 2 層；從餐廳那區騎到你這區是第 3 層；把餐交到「你」手上而不是鄰居是第 4 層；你打開 App 看到的菜單和訂單是第 7 層。',
+K4:'家裡那台 Wi-Fi 分享器其實一機多職：後面那排網路孔是交換器（第 2 層），把家裡連到中華電信的是路由器（第 3 層）。公司機房裡通常把它們拆成不同台機器。',
+K5:'網購寄貨：商品先裝進盒子（段），貼上收件地址的寄件單（包），物流把好幾箱放上同一台貨車（框），最後貨車在路上跑（位元）。你拆貨的順序剛好反過來。',
+K6:'像台灣的行政區：課本上可以分成很細（OSI 七層），但真正在辦事的時候只用「縣市、區、里、門牌」幾級就夠了（TCP/IP 四層）。',
+K7:'公司大樓警衛只看你的識別證和要去幾樓（第 3、4 層），不會打開你的包包；機場安檢才會把行李打開檢查內容（第 7 層）。所以只靠警衛，擋不住藏在包包裡的東西。',
+K8:'LINE 傳文字、下載檔案用 TCP，一個字都不能少；LINE 視訊通話用 UDP，畫面偶爾糊一下沒關係，但不能卡住等重傳。看直播時偶爾掉一格畫面，就是 UDP 的個性。',
+K9:'打電話時的「喂？」「喂，我在。」「好，我要說了」就是三向交握。SYN Flood 就像有人一直打來你家，等你接起來說「喂」就掛掉，你的電話一直佔線，真正要找你的人打不進來。',
+K10:'瀏覽器網址列前面有個鎖頭，代表是 HTTPS。網購刷卡、登入網銀時看到鎖頭才安心；如果網址是 http:// 開頭，Chrome 會標示「不安全」，在咖啡廳 Wi-Fi 下輸入的帳密別人就可能看得到。'};
 const MN={K1:'分層就是分工：換卡車，不用改信。',K2:'由下往上「實鏈網傳．會表應」，英文版 Please Do Not Throw Sausage Pizza Away。',K3:'2 看 MAC、3 看 IP、4 看 port、7 看內容。',K4:'交換器認 MAC 住 2 樓，路由器認 IP 住 3 樓。',K5:'從 4 樓往下「段、包、框、位元」。',K6:'下面兩層合一、上面三層合一，3 和 4 不動，所以 TCP/IP 只有 4 層。',K7:'警衛只看信封（防火牆看 IP 與 port），檢查員才拆信（WAF 看內容）。',K8:'TCP 像掛號信，要簽收；UDP 像發傳單，丟了就算。可靠不等於加密。',K9:'SYN 敲門、SYN-ACK 應門、ACK 進門；SYN Flood 是只敲門不進門。',K10:'明文老三樣 Telnet、FTP、HTTP，換成 SSH、SFTP 或 FTPS、HTTPS；多個 S，port 也跟著換。'};
 const PXS={base:['..oooooooooo..','.owwwwwwwwwwo.','owtwwwwwwwwtwo','owwttwwwwttwwo','owwwwthhtwwwwo','owweewwwweewwo','owweewwwweewwo','MOUTH1','MOUTH2','.owwwwwwwwwwo.','..oooooooooo..','...oo....oo...'],happy:['owpwwowwowwpwo','owwwwwoowwwwwo'],sad:['owpwwwoowwwpwo','owwwwowwowwwwo'],calm:['owpwwwwwwwwpwo','owwwwwoowwwwwo']};
 const PXC={o:'#3a2a1c',w:'#fffaf0',t:'#d9b77a',h:'#e05a4f',p:'#f29ca3',e:'#3a2a1c'};
@@ -306,7 +318,7 @@ if(n==='done')S.end=Date.now();
 const nx={rev:['課前小測完成','答案先保密，隨堂測驗後一起對照。先複習昨天的重點，中間會穿插 port 號記憶卡。'],lesson:[D.REV?'複習完成':'課前小測完成',D.REV?'接下來開始上今天的新內容，每個重點先讀一張重點卡。':'答案先保密，隨堂測驗後一起對照。現在開始上課，每個重點先讀一張重點卡。'],mix:[`${D.ks.length} 個重點上完了`,'接下來是綜合練習：今天和之前的題目混在一起，剛才答錯的也會換個問法再出現。'],post:['練習結束',`最後是隨堂測驗：${D.POST.length} 題，答完不會馬上公布答案。其中有應用題，看你能不能把今天學的用出來。`]}[n];
 if(nx){$('main').innerHTML=`<div class="ticket card"><span class="tag">休息一下</span><h2>${nx[0]}</h2><p>${nx[1]}</p><div class="row"><span></span><button class="go" id="b">繼續 →</button></div></div>`;steps();side();save();$('b').onclick=render;return}
 render()}
-function card(m,k){const c=CARDS[k];const again=S.seen['@'+k];S.seen['@'+k]=1;m.innerHTML=`<div class="ticket card"><span class="tag"><b>${k}</b> 重點卡${again?' · 再看一次範例':''}</span><h2>${c[0]}</h2><div>${c[1]}</div><div class="ana">${c[2]}</div><div class="mnb">${px('happy',48)}<b>記憶口訣</b><p>${esc(MN[k])}</p><label for="own">自己編一個更好記的口訣（可不填，編過的會比別人給的更容易記住）</label><input id="own" maxlength="80" value="${esc(mine(k)||'')}"></div>${k==='K2'||k==='K3'||k==='K4'?towerHTML(0,true):''}<div class="row"><span class="small">用自己的話跟包包講一遍，再往下。</span><button class="go" id="b">懂了，試試看 →</button></div></div>`;$('b').onclick=()=>{const v=($('own')||{}).value;if(v&&v.trim()){G.mine=G.mine||{};G.mine[k]=v.trim()}S.i++;render()}}
+function card(m,k){const c=CARDS[k];const again=S.seen['@'+k];S.seen['@'+k]=1;m.innerHTML=`<div class="ticket card"><span class="tag"><b>${k}</b> 重點卡${again?' · 再看一次範例':''}</span><h2>${c[0]}</h2><div>${c[1]}</div><div class="ana">${c[2]}</div>${LIFE[k]?`<div class="life"><b>生活裡看得到</b><p>${LIFE[k]}</p></div>`:''}<div class="mnb">${px('happy',48)}<b>記憶口訣</b><p>${esc(MN[k])}</p><label for="own">自己編一個更好記的口訣（可不填，編過的會比別人給的更容易記住）</label><input id="own" maxlength="80" value="${esc(mine(k)||'')}"></div>${k==='K2'||k==='K3'||k==='K4'?towerHTML(0,true):''}<div class="row"><span class="small">用自己的話跟包包講一遍，再往下。</span><button class="go" id="b">懂了，試試看 →</button></div></div>`;$('b').onclick=()=>{const v=($('own')||{}).value;if(v&&v.trim()){G.mine=G.mine||{};G.mine[k]=v.trim()}S.i++;render()}}
 function towerHTML(click,show){let h='<div class="tower" role="group" aria-label="OSI 七層">';for(let n=7;n>=1;n--){const tint=`color-mix(in srgb,var(--green) ${6+n*3}%,var(--bg))`;h+=`<button class="lay${show?'':' empty'}" data-n="${n}" style="background:${tint}" ${click?'':'disabled'}><span class="n">${n}</span><span><span class="nm">${L[n][0]}</span><span class="en lat">${L[n][1]}</span></span></button>`}return h+'</div>'}
 function head(){const lab=PHN[S.phase]||'記憶卡';const k=cur.k;return`<span class="tag">${lab} · <b>${k==='X'?'應用題':k}</b>${k!=='X'?' '+KC[k]:''} · 第 ${S.i+1}/${S.queue.length} 題</span>`}
 function confHTML(){return`<div class="conf"><p>選好答案，再告訴我你有多確定：</p><div class="cb"><button class="c" data-c="2" disabled>穩了</button><button class="c" data-c="1" disabled>應該是</button><button class="c" data-c="0" disabled>用猜的</button></div></div>`}
