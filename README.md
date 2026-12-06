@@ -18,3 +18,9 @@
 ## 原始碼備份
 
 - `src/learning-game/`：Security+ 互動課程的原始碼（`base.html`、`build.py`、`days/dayNN.js`、每週筆記）。`learn/index.html` 是它建置出來的。
+
+## 交接與後續開發
+
+- `HANDOFF.md`：整個專案的交接文件（學習者偏好、成品連結、架構、建置部署、寫作規則、更新紀錄）。
+- `ROADMAP.md`：後續開發計畫與建議順序。
+- 兩份的主要版本在專案資料夾，這裡是副本，每次推東西時一起更新。
