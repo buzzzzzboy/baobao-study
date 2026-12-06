@@ -1,7 +1,7 @@
 # 資安證照考取：整個專案的交接文件
 
 > **更新規則（Shane 2026-12-05 要求「每次都更新」）**
-> 1. 開工前先讀這份文件和 ROADMAP.md（後續開發計畫）。
+> 1. 開工前先讀這份文件和 [ROADMAP.md](/mnt/project-files/ROADMAP.md)（後續開發計畫）。
 > 2. 做完任何一件工作（新課程、新講義、修 bug、改計畫、Shane 回答了問題），結束前都要更新：第 4 節「現況」相關那一行、ROADMAP 的勾選、最下面「更新紀錄」加一行。
 > 3. 改之前重新讀一次檔案（其他 thread 也會寫，最後寫入的會蓋掉前面的）。
 > 4. 有推東西到 repo 時，把這兩份也複製到 repo 根目錄一起推（repo 裡的是副本，**以專案資料夾這份為準**）。
@@ -55,7 +55,7 @@
 | 成品 | 文件 | 網站 | 原始檔 |
 |---|---|---|---|
 | Security+ 每日講義（60 篇） | https://claude.ai/artifact/5gbq7HWroEhno64scBEJxL （doc id 25ec06ad-6f1d-4520-906d-79237462a475，各週 node id 用 Claude_Docs read 列出） | 沒上網站（內容已做成互動課程） | Claude Doc 本身 |
-| 滲透測試基礎（每週一個分頁，第 1–2 週） | https://claude.ai/artifact/YPiMJv8woKRhcgbVqc4yMh | https://buzzzzzboy.github.io/baobao-study/pentest/ | Claude Doc → repo `pentest/src/wNN.html`；子交接文件 專案資料夾 pentest-handouts/HANDOFF.md |
+| 滲透測試基礎（每週一個分頁，第 1–2 週） | https://claude.ai/artifact/YPiMJv8woKRhcgbVqc4yMh | https://buzzzzzboy.github.io/baobao-study/pentest/ | Claude Doc → repo `pentest/src/wNN.html`；子交接文件 [pentest-handouts/HANDOFF.md](/mnt/project-files/pentest-handouts/HANDOFF.md) |
 | OSCP+（互動頁，24 週） | https://claude.ai/artifact/U5MMSs9Gb59vawcWovsM78 | 還沒上網站 | 只有 artifact，專案資料夾沒有原始檔 |
 | CISSP（互動頁，16 週 × 6 天） | https://claude.ai/artifact/JEAerniVdhtCxqDet5hYaZ | https://buzzzzzboy.github.io/baobao-study/cissp/ | /mnt/project-files/cissp-handouts/ ＝ repo `cissp/` |
 
@@ -76,7 +76,7 @@
 |---|---|---|
 | 學習計畫／週大綱 | 完成（含未確認假設） | Shane 回答時數、預算、目標後調整 |
 | Security+ 每日講義 | 完成 60 篇 | — |
-| **Security+ 互動課程** | **完成 60 堂並上線**（W01–W12，含 W11 模擬考、W12 PBQ 與考前一週）；重點 K1–K239、迷思 M1–M249；自動排程已停 | Shane 2026-12-07 開始上課，收回饋修正 |
+| **Security+ 互動課程** | **完成 60 堂並上線**；每個重點卡都有「生活裡看得到」生活例子（K1–K239）（W01–W12，含 W11 模擬考、W12 PBQ 與考前一週）；重點 K1–K239、迷思 M1–M249；自動排程已停 | Shane 2026-12-07 開始上課，收回饋修正 |
 | 進度主頁＋雲端同步 | 完成；真實進度、涵蓋 60 堂；有「講義」區塊連到 learn/、pentest/、cissp/ | 新增課程或講義時加連結 |
 | 滲透測試講義 | 第 1–2 週完成，已上 /pentest/ | 第 3–12 週，**一次寫一週**，2027-03-08 前完成 |
 | OSCP+ 講義 | 24 週 artifact 完成 | 搬上網站 /oscp/ |
@@ -122,7 +122,8 @@ pentest-handouts/            子交接文件、web/build.py、web/xml2html.py（
 - `KC`：重點（knowledge component），`K77:'IaaS、PaaS、SaaS'`。編號接續，下一個是 **K240**。
 - `M`：常見迷思，`M88:[錯誤想法, 為什麼會這樣想, 正確說法, 一句話記法]`。下一個是 **M250**。
 - `MN`：每個重點的口訣，`K77:'材料、外帶、內用：IaaS 自己烤，SaaS 坐著吃。'`
-- `CARDS`：重點卡，`K77:[標題, HTML 內容]`。
+- `CARDS`：重點卡，`K77:[標題, HTML 內容, 補充]`。
+- `LIFE`：每個重點的「生活裡看得到」例子，`K77:'用吃披薩來想…'`（2026-12-06 Shane 要求，顯示在重點卡講解下方、口訣上方；K1–K10 在 base.html，其餘寫在各 dayNN.js 最後）。新增重點時一定要一起寫。
 - `I`：題目，`d21p1:C(題幹, 'K78', [[選項,1],[選項,0,'M89'],…])`（1 = 正解；錯誤選項可綁迷思）。
 - `MC`：記憶卡，`iaas:{q, a, opts}`。
 - `DAYS[NN]={title, sub, wk, hero, ks:[…], PRE:[課前小測], REV:{base, fix, cards}, LESSON:['@K77', 題…], MIX:[綜合練習], …}`。
@@ -160,6 +161,7 @@ pentest-handouts/            子交接文件、web/build.py、web/xml2html.py（
 ## 7. 內容寫作規則（所有講義與課程共用）
 
 - 繁體中文、零基礎友善：先比喻再術語，術語附英文。
+- 每個概念都要附一個 Shane 日常生活看得到的應用場景（手機、LINE、網購、網銀、家用 Wi-Fi、公司門禁等）。
 - 每個概念配口訣；每週結尾有口訣總整理。
 - 口吻像上課、輕鬆口語；避開第 1 節列的用語。
 - 題目解析要講「為什麼對」也要講「每個錯選項為什麼錯」。
@@ -180,4 +182,5 @@ pentest-handouts/            子交接文件、web/build.py、web/xml2html.py（
 | 2026-12-05 | 滲透測試講義第 1–2 週完成；建立 pentest-handouts/HANDOFF.md |
 | 2026-12-05 | 建立這份整個專案的交接文件，並在專案記憶加上「每次做完都要更新」的規則 |
 | 2026-12-06 | CISSP 與滲透測試講義放上網站（/cissp/、/pentest/），主頁加講義區塊，課程原始碼備份到 repo src/learning-game/；PR https://github.com/buzzzzzboy/baobao-study/pull/1 已合併上線 |
-| 2026-12-06 | 交接文件改寫成完整版（架構、資料格式、建置部署、寫作規則），新增 ROADMAP.md 後續開發計畫，兩份都放進 repo |
+| 2026-12-06 | 交接文件改寫成完整版（架構、資料格式、建置部署、寫作規則），新增 ROADMAP.md 後續開發計畫，兩份都放進 repo（PR https://github.com/buzzzzzboy/baobao-study/pull/2 已合併） |
+| 2026-12-06 | Security+ 互動課程 60 堂全部重點卡加上「生活裡看得到」生活例子（新增 LIFE 資料），PR 待合併 |
