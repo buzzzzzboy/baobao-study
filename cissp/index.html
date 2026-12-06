@@ -1,0 +1,168 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CISSP 每日講義</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study, calm and exam-serious
+   IDEA a teacher's bound course binder: week tabs on the edge, one day per page
+   PICTURE the 16-week map of 8 domains as coloured week tiles you tick off
+   COLOUR deep green ground for the head band, white paper, coral accent for answers/traps
+   TYPE Noto Serif TC 900 display + Noto Sans TC
+   LAYOUT laptop: week map band, then sidebar of days + lesson page; phone: map, day chips, page */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1513);--ink:light-dark(#14201c,#e4ece8);--mut:light-dark(#53625c,#9fb0a9);--head:light-dark(#0f3d2e,#0b2a20);--headink:#eef7f1;--lime:#cfe9b4;--acc:light-dark(#d4492c,#ff8a6e);--pan:light-dark(#f1f6f3,#15201c);--line:light-dark(#d9e3de,#26332e);--ok:light-dark(#1d7a4c,#5fd39a);--bad:light-dark(#b8321b,#ff8a6e)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--head);color:var(--headink);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 32px);padding-bottom:28px}
+h1{font:900 clamp(32px,5vw,48px)/1.1 "Noto Serif TC",serif;letter-spacing:-.01em;margin:0 0 6px}
+.sub{color:var(--lime);margin:0 0 20px;max-width:60em}
+.map{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:4px}
+.wk{border:0;border-radius:6px;padding:8px 2px 6px;font:500 13px/1.2 "Noto Sans TC",sans-serif;cursor:pointer;color:#0b2a20;text-align:center;position:relative;min-height:58px}
+.wk b{display:block;font-size:16px}
+.wk.on{outline:3px solid #fff;outline-offset:2px}
+.wk .pr{position:absolute;left:4px;right:4px;bottom:4px;height:4px;border-radius:2px;background:rgba(0,0,0,.18)}
+.wk .pr i{display:block;height:100%;border-radius:2px;background:#0b2a20}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:14px;font-size:13px;color:var(--headink)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+@media(max-width:760px){.map{grid-template-columns:repeat(8,minmax(0,1fr))}}
+main{padding-block:28px 64px}
+.grid{display:grid;grid-template-columns:240px minmax(0,1fr);gap:36px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr);gap:18px}}
+nav.days{position:sticky;top:12px;display:flex;flex-direction:column;gap:6px}
+@media(max-width:860px){nav.days{position:static;flex-direction:row;flex-wrap:wrap}}
+.dy{display:flex;gap:10px;align-items:center;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:9px 12px;font:15px/1.3 "Noto Sans TC",sans-serif;text-align:left;cursor:pointer;min-height:44px}
+.dy.on{background:var(--head);color:var(--headink);border-color:var(--head)}
+.dy .n{font-weight:700;white-space:nowrap}
+.dy .ck{margin-left:auto;color:var(--ok)}
+.dy.on .ck{color:var(--lime)}
+@media(max-width:860px){.dy .t{display:none}}
+.rest{font-size:14px;color:var(--mut);padding:6px 2px}
+.guide{border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:14px;background:var(--pan)}
+.guide a{color:var(--ink)}
+article h2{font:900 clamp(26px,3.6vw,36px)/1.2 "Noto Serif TC",serif;margin:2px 0 8px}
+.meta{color:var(--mut);font-size:14px;margin-bottom:14px}
+.tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700;color:#0b2a20;margin-right:8px}
+section{border-top:1px solid var(--line);padding-top:18px;margin-top:22px}
+section>h3{font:700 19px/1.3 "Noto Sans TC",sans-serif;margin:0 0 12px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+section>h3 small{font-weight:400;color:var(--mut);font-size:14px}
+.ls h4{font-size:17px;margin:20px 0 6px}
+.ls p{margin:6px 0 10px}
+.ls ul,.ls ol{padding-left:1.3em;margin:6px 0 12px}
+.ls li{margin:3px 0}
+.ls .tb{overflow-x:auto;margin:10px 0 14px}
+.ls table{border-collapse:collapse;width:100%;font-size:15px}
+.ls th,.ls td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+.ls th{background:var(--pan)}
+.ls .trap,.mind{border-left:4px solid var(--acc);background:var(--pan);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0}
+.ls .trap b:first-child{color:var(--acc)}
+.mind b{color:var(--acc)}
+.rv li{margin-bottom:8px}
+details{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8px 0;background:var(--bg)}
+summary{cursor:pointer;font-weight:500}
+details .a{margin-top:6px;color:var(--ink)}
+.q{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.q .stem{font-weight:500;margin-bottom:10px}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:9px 12px;margin:6px 0;font:15px/1.5 "Noto Sans TC",sans-serif;cursor:pointer;min-height:44px}
+.opt:hover{border-color:var(--ink)}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--bg))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--bg))}
+.exp{margin-top:10px;padding:10px 12px;border-radius:8px;background:var(--pan);font-size:15px}
+.score{font-size:14px;color:var(--mut)}
+.hw li{margin:6px 0}
+.foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:30px;border-top:1px solid var(--line);padding-top:18px}
+.btn{border:1px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:8px;padding:10px 16px;font:500 15px "Noto Sans TC",sans-serif;cursor:pointer;min-height:44px}
+.btn.pri{background:var(--head);color:var(--headink);border-color:var(--head)}
+.sp{flex:1}
+.intro h4{margin:18px 0 6px;font-size:17px}
+</style>
+
+<header class="band"><div class="wrap">
+<a href="../" style="color:var(--lime);font-size:14px;text-decoration:none">← 回進度主頁</a>
+<h1>CISSP 每日講義</h1>
+<p class="sub">16 週、8 個 Domain。每天：前一天複習 → 今日課程 → 情境題 → 作業。答題永遠先問自己「如果我是資安主管，我會怎麼做？」</p>
+<div class="map" id="map"></div>
+<div class="legend" id="legend"></div>
+</div></header>
+
+<main class="band"><div class="wrap grid">
+<aside>
+<nav class="days" id="days"></nav>
+<p class="rest" id="rest">第 7 天休息：只做 15 分鐘閃卡複習。</p>
+<div class="guide"><a href="#guide">怎麼用這份講義、還可以怎麼準備</a></div>
+</aside>
+<article id="page"><p>講義載入中…</p></article>
+</div></main>
+
+<script src="data/w01.js"></script>
+<script src="data/w02.js"></script>
+<script src="data/w03.js"></script>
+<script src="data/w04.js"></script>
+<script src="data/w05.js"></script>
+<script src="data/w06.js"></script>
+<script src="data/w07.js"></script>
+<script src="data/w08.js"></script>
+<script src="data/w09.js"></script>
+<script src="data/w10.js"></script>
+<script src="data/w11.js"></script>
+<script src="data/w12.js"></script>
+<script src="data/w13.js"></script>
+<script src="data/w14.js"></script>
+<script src="data/w15.js"></script>
+<script src="data/w16.js"></script>
+<script src="data/guide.js"></script>
+<script>
+{
+const DOMS={1:['D1 資安與風險管理','#9fd3b5'],2:['D2 資產安全','#f2c879'],3:['D3 架構與工程','#9cc3e6'],4:['D4 通訊與網路','#c9b3ea'],5:['D5 身分與存取','#f4a990'],6:['D6 評估與測試','#e6e08f'],7:['D7 安全維運','#93ddd4'],8:['D8 軟體開發','#e8b3cf'],9:['全 Domain 練習／模擬考','#d6dcd9']};
+const WEEKDOM=[1,1,2,3,3,4,4,5,6,7,7,8,9,9,9,9];
+const DAYS=(window.CISSP||[]).slice().sort((a,b)=>a.w-b.w||a.d-b.d);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let done={};try{done=JSON.parse(localStorage.getItem('cissp-done')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('cissp-done',JSON.stringify(done))}catch(e){}};
+const key=(w,d)=>'w'+w+'d'+d;
+let cur={w:1,d:1};
+function parse(){const m=location.hash.match(/^#w(\d+)d(\d+)$/);if(m)return{w:+m[1],d:+m[2]};if(location.hash==='#guide')return{guide:1};return null}
+function drawMap(){
+ document.getElementById('map').innerHTML=WEEKDOM.map((dm,i)=>{const w=i+1;const tot=DAYS.filter(x=>x.w===w).length||6;const n=DAYS.filter(x=>x.w===w&&done[key(w,x.d)]).length;
+ return `<button class="wk${cur.w===w&&!cur.guide?' on':''}" style="background:${DOMS[dm][1]}" data-w="${w}" title="第 ${w} 週 ${DOMS[dm][0]}">第<b>${w}</b>週<span class="pr"><i style="width:${Math.round(n/tot*100)}%"></i></span></button>`}).join('');
+ document.getElementById('legend').innerHTML=Object.values(DOMS).map(([n,c])=>`<span><i style="background:${c}"></i>${n}</span>`).join('');
+}
+function drawDays(){
+ const list=DAYS.filter(x=>x.w===cur.w);
+ document.getElementById('days').innerHTML=list.map(x=>`<button class="dy${!cur.guide&&x.d===cur.d?' on':''}" data-d="${x.d}"><span class="n">第 ${x.d} 天</span><span class="t">${esc(x.t)}</span><span class="ck">${done[key(x.w,x.d)]?'✓':''}</span></button>`).join('')||'<p class="rest">本週講義尚未載入。</p>';
+}
+function perm(n,seed){let s=seed%2147483647||7;const p=[...Array(n).keys()];for(let k=n-1;k>0;k--){s=s*16807%2147483647;const r=s%(k+1);[p[k],p[r]]=[p[r],p[k]]}return p}
+function qHTML(q,i,x){const[stem,opts,ans0,exp]=q;const p=perm(opts.length,x.w*977+x.d*131+i*17+5);const ans=p.indexOf(ans0);return `<div class="q" data-ans="${ans}"><div class="stem">${i+1}. ${stem}</div>${p.map((k,j)=>`<button class="opt" data-j="${j}">${'ABCD'[j]}. ${opts[k]}</button>`).join('')}<div class="exp" hidden><b>答案 ${'ABCD'[ans]}</b>　${exp}</div></div>`}
+function drawDay(){
+ const x=DAYS.find(y=>y.w===cur.w&&y.d===cur.d);const P=document.getElementById('page');
+ if(!x){P.innerHTML='<p>這一天的講義還沒有內容。</p>';return}
+ const dm=x.dom||WEEKDOM[x.w-1];
+ const idx=DAYS.indexOf(x);const prev=DAYS[idx-1],next=DAYS[idx+1];
+ P.innerHTML=`<span class="tag" style="background:${DOMS[dm][1]}">${DOMS[dm][0]}</span><span class="meta">第 ${x.w} 週・第 ${x.d} 天・約 ${x.min||90} 分鐘</span>
+ <h2>${x.t}</h2><p class="meta">今日目標：${x.goal}</p>
+ ${x.rv&&x.rv.length?`<section class="rv"><h3>一、前一天複習 <small>先自己說出答案，再點開對照（10 分鐘）</small></h3>${x.rv.map(([q,a])=>`<details><summary>${q}</summary><div class="a">${a}</div></details>`).join('')}</section>`:''}
+ <section class="ls"><h3>二、今日課程 <small>邊讀邊做閃卡</small></h3>${x.ls}</section>
+ ${x.mind?`<div class="mind"><b>管理者思維：</b>${x.mind}</div>`:''}
+ ${x.qs&&x.qs.length?`<section><h3>三、情境題 <small>先選再看解析</small></h3><div id="qs">${x.qs.map((q,i)=>qHTML(q,i,x)).join('')}</div><p class="score" id="score"></p></section>`:''}
+ <section class="hw"><h3>四、今日作業</h3><ol>${x.hw.map(h=>`<li>${h}</li>`).join('')}</ol></section>
+ <div class="foot">${prev?`<button class="btn" data-go="${prev.w},${prev.d}">← 上一天</button>`:''}<span class="sp"></span>
+ <button class="btn pri" id="mark">${done[key(x.w,x.d)]?'已完成 ✓（點擊取消）':'標記今天完成'}</button>
+ ${next?`<button class="btn" data-go="${next.w},${next.d}">下一天 →</button>`:''}</div>`;
+ let right=0,ans=0;
+ P.querySelectorAll('.q').forEach(q=>{q.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||q.dataset.done)return;q.dataset.done=1;const a=+q.dataset.ans,j=+b.dataset.j;q.querySelectorAll('.opt')[a].classList.add('right');if(j!==a)b.classList.add('wrong');else right++;ans++;q.querySelector('.exp').hidden=false;const s=document.getElementById('score');if(s)s.textContent=`已作答 ${ans}／${x.qs.length}，答對 ${right} 題。答錯的題目抄進錯題本，寫下「我為什麼會選錯」。`})});
+ document.getElementById('mark').onclick=()=>{const k=key(x.w,x.d);if(done[k])delete done[k];else done[k]=1;save();render()};
+ P.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const[w,d]=b.dataset.go.split(',');location.hash=`w${w}d${d}`;window.scrollTo(0,0)});
+}
+function drawGuide(){document.getElementById('page').innerHTML=`<div class="intro">${window.CISSP_GUIDE||''}</div>`}
+function render(){drawMap();drawDays();if(cur.guide)drawGuide();else drawDay();document.getElementById('rest').hidden=!!cur.guide}
+document.getElementById('map').onclick=e=>{const b=e.target.closest('.wk');if(!b)return;const w=+b.dataset.w;const first=DAYS.find(x=>x.w===w);location.hash=`w${w}d${first?first.d:1}`};
+document.getElementById('days').onclick=e=>{const b=e.target.closest('.dy');if(!b)return;location.hash=`w${cur.w}d${b.dataset.d}`};
+function route(){const p=parse();if(p&&p.guide){cur={w:cur.w,d:cur.d,guide:1}}else if(p){cur=p}else{const nx=DAYS.find(x=>!done[key(x.w,x.d)]);cur=nx?{w:nx.w,d:nx.d}:{w:1,d:1}}render()}
+window.addEventListener('hashchange',()=>{route();if(cur.guide)window.scrollTo(0,0)});
+route();
+}
+</script>

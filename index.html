@@ -113,6 +113,11 @@ footer{font-size:13px;color:var(--soft)}
 details{margin-top:18px;border-top:1px dashed var(--line);padding-top:12px}
 summary{cursor:pointer;color:var(--soft);font-size:14px;min-height:32px}
 .msg.err{color:var(--red)}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:10px}
+.notes a{display:block;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--ink);text-decoration:none}
+.notes a:hover{border-color:var(--green)}
+.notes b{display:block;font-size:17px}
+.notes small{color:var(--soft)}
 </style>
 
 <header class="band">
@@ -126,6 +131,18 @@ summary{cursor:pointer;color:var(--soft);font-size:14px;min-height:32px}
     <div class="figs" id="figs"></div>
   </div>
 </header>
+
+<section class="band">
+  <div class="in">
+    <h2>講義</h2>
+    <p class="note">之後階段的每日講義，先看先熟悉。</p>
+    <div class="notes">
+      <a href="learn/"><b>Security+ 互動課程</b><small>60 堂，跟著包包一堂一堂上</small></a>
+      <a href="pentest/"><b>滲透測試基礎每日講義</b><small>12 週，目前寫好第 1–2 週</small></a>
+      <a href="cissp/"><b>CISSP 每日講義</b><small>16 週、8 個 Domain</small></a>
+    </div>
+  </div>
+</section>
 
 <section class="band">
   <div class="in">
